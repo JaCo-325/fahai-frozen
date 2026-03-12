@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#7a4a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="發海冷食">
+<title>發海冷凍食品貿易 — 蔡先生直營</title>
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   CSS VARIABLES — 農場暖色木質系
+════════════════════════════════════════ */
+:root{
+  --barn:#7a4a1a;    /* 穀倉深棕 */
+  --wood:#a0622a;    /* 木質中棕 */
+  --wood2:#c8853d;   /* 木質淺棕 */
+  --straw:#e8b84b;   /* 稻草金   */
+  --wheat:#f5d680;   /* 小麥淡黃 */
+  --sun:#f9a825;     /* 陽光橘黃 */
+  --cream:#fdf6e3;   /* 奶油白   */
+  --parch:#f5ead0;   /* 羊皮紙   */
+  --sage:#6b8f5e;    /* 鼠尾草綠 */
+  --leaf:#4a7a3a;    /* 深葉綠   */
+  --soil:#3d2b1f;    /* 深土色   */
+  --text:#3d2b1f;
+  --text2:#6b5040;
+  --gray:#9a8070;
+  --gray2:#e8ddd0;
+  --gray3:#f5f0e8;
+  --red:#c0392b;
+  --green:#27703f;
+  --blue:#2471a3;
+  --white:#fff;
+}
+
+/* ── RESET ── */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* 木紋裝飾底紋 */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    repeating-linear-gradient(88deg,transparent 0,transparent 30px,rgba(122,74,26,.018) 30px,rgba(122,74,26,.018) 31px),
+    repeating-linear-gradient(178deg,transparent 0,transparent 58px,rgba(160,98,42,.014) 58px,rgba(160,98,42,.014) 59px);
+}
+
+/* ════════ PWA BANNER ════════ */
+#pwa-banner{
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:linear-gradient(135deg,var(--barn),var(--wood));
+  color:#fff;padding:.7rem 1.2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  transform:translateY(-120%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 4px 20px rgba(0,0,0,.3);
+}
+#pwa-banner.show{transform:translateY(0)}
+#pwa-banner p{font-size:.82rem;line-height:1.4}
+.pwa-ab{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);color:#fff;padding:.35rem .9rem;border-radius:16px;cursor:pointer;font-size:.8rem;font-family:'Noto Sans TC',sans-serif;white-space:nowrap;transition:background .2s}
+.pwa-ab:hover{background:rgba(255,255,255,.35)}
+.pwa-x{background:none;border:none;color:rgba(255,255,255,.6);font-size:1.3rem;cursor:pointer;flex-shrink:0}
+
+/* ════════ NAVBAR ════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.6rem;
+  background:rgba(253,246,227,.97);
+  backdrop-filter:blur(16px);
+  border-bottom:2px solid rgba(232,184,75,.38);
+  box-shadow:0 2px 14px rgba(122,74,26,.1);
+}
+
+/* 雞肉 SVG LOGO */
+.nav-logo{display:flex;align-items:center;gap:.6rem;cursor:pointer;text-decoration:none;flex-shrink:0}
+.logo-mark{
+  width:42px;height:42px;
+  background:linear-gradient(145deg,var(--straw),var(--barn));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-shadow:0 2px 8px rgba(122,74,26,.3);
+}
+.logo-mark svg{width:28px;height:28px}
+.logo-txt{display:flex;flex-direction:column;line-height:1.2}
+.logo-name{font-family:'Noto Serif TC',serif;font-size:1.06rem;font-weight:900;color:var(--barn);letter-spacing:.06em}
+.logo-sub{font-size:.54rem;color:var(--wood2);letter-spacing:.1em}
+
+.nav-links{display:flex;gap:.15rem;flex:1;justify-content:center}
+.navbtn{
+  background:none;border:none;color:var(--text2);
+  font-family:'Noto Sans TC',sans-serif;font-size:.8rem;
+  padding:.38rem .8rem;border-radius:8px;cursor:pointer;
+  transition:all .2s;letter-spacing:.03em;font-weight:500;white-space:nowrap;
+}
+.navbtn:hover{color:var(--barn);background:rgba(232,184,75,.2)}
+.navbtn.active{color:var(--barn);background:rgba(232,184,75,.22);font-weight:700}
+
+.nav-right{display:flex;align-items:center;gap:.55rem;flex-shrink:0}
+.role-chip{font-size:.64rem;padding:.18rem .58rem;border-radius:9px;font-weight:700;letter-spacing:.04em;border:1px solid;white-space:nowrap}
+.rc-v{border-color:var(--gray2);color:var(--gray);background:var(--gray3)}
+.rc-c{border-color:var(--straw);color:var(--barn);background:rgba(232,184,75,.14)}
+.rc-a{border-color:var(--red);color:var(--red);background:#fff5f5}
+
+.cart-wrap{position:relative;cursor:pointer;font-size:1.3rem;line-height:1}
+.cart-dot{position:absolute;top:-4px;right:-6px;background:var(--red);color:#fff;font-size:.56rem;min-width:15px;height:15px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+.nav-login-btn{background:linear-gradient(135deg,var(--barn),var(--wood));color:#fff;border:none;padding:.42rem 1rem;border-radius:18px;font-family:'Noto Sans TC',sans-serif;font-size:.8rem;cursor:pointer;transition:all .25s;font-weight:600;white-space:nowrap}
+.nav-login-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(122,74,26,.35)}
+.nav-logout-btn{background:none;border:1px solid var(--gray2);color:var(--gray);padding:.42rem .9rem;border-radius:18px;font-family:'Noto Sans TC',sans-serif;font-size:.78rem;cursor:pointer;transition:all .25s;white-space:nowrap}
+.nav-logout-btn:hover{border-color:var(--red);color:var(--red)}
+
+/* ── Hamburger (RWD) ── */
+.hamburger{display:none;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:.3rem;flex-shrink:0}
+.hamburger span{display:block;width:22px;height:2px;background:var(--barn);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+.mobile-nav{
+  display:none;position:fixed;top:62px;left:0;right:0;z-index:999;
+  background:rgba(253,246,227,.98);border-bottom:2px solid rgba(232,184,75,.3);
+  padding:1rem;flex-direction:column;gap:.35rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.15);
+}
+.mobile-nav.open{display:flex}
+.mobile-nav .navbtn{width:100%;text-align:left;padding:.7rem 1rem;font-size:.88rem;border-radius:8px}
+
+/* ════════ PAGE SYSTEM ════════ */
+.page{display:none;min-height:100vh;padding-top:62px;position:relative;z-index:1}
+.page.active{display:block}
+.container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+
+/* ════════ BUTTONS ════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.48rem;
+  border:none;border-radius:28px;padding:.78rem 1.7rem;
+  font-family:'Noto Sans TC',sans-serif;font-size:.88rem;cursor:pointer;
+  transition:all .28s;letter-spacing:.05em;font-weight:600;text-decoration:none;
+}
+.btn-barn{background:linear-gradient(135deg,var(--barn),var(--wood));color:#fff;box-shadow:0 4px 14px rgba(122,74,26,.3)}
+.btn-barn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(122,74,26,.4)}
+.btn-sun{background:linear-gradient(135deg,var(--sun),var(--straw));color:var(--soil);box-shadow:0 4px 14px rgba(249,168,37,.3)}
+.btn-sun:hover{transform:translateY(-1px)}
+.btn-outline{background:transparent;border:2px solid var(--wood);color:var(--barn)}
+.btn-outline:hover{background:rgba(160,98,42,.08)}
+.btn-green{background:linear-gradient(135deg,var(--leaf),var(--green));color:#fff}
+.btn-red{background:linear-gradient(135deg,var(--red),#96281b);color:#fff}
+.btn-sm{padding:.42rem .95rem;font-size:.76rem;border-radius:16px}
+.btn-lg{padding:.95rem 2.1rem;font-size:1.02rem;border-radius:14px}
+.btn-block{width:100%;border-radius:12px}
+
+/* ════════ FORM ════════ */
+.fgroup{margin-bottom:.95rem}
+.fgroup label{display:block;font-size:.76rem;color:var(--text2);margin-bottom:.38rem;letter-spacing:.06em;font-weight:500}
+.fgroup input,.fgroup select,.fgroup textarea{
+  width:100%;background:#fff;border:1.5px solid var(--gray2);border-radius:10px;
+  color:var(--text);font-family:'Noto Sans TC',sans-serif;font-size:.93rem;
+  padding:.68rem .95rem;outline:none;transition:border-color .22s,box-shadow .22s;
+}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--straw);box-shadow:0 0 0 3px rgba(232,184,75,.16)}
+.fgroup input::placeholder,.fgroup textarea::placeholder{color:#c0b0a0}
+
+/* ════════ CARD / BADGE ════════ */
+.card{background:#fff;border:1px solid var(--gray2);border-radius:16px;padding:1.3rem;box-shadow:0 2px 12px rgba(122,74,26,.06);transition:all .28s}
+.card:hover{box-shadow:0 6px 22px rgba(122,74,26,.1)}
+.badge{display:inline-flex;align-items:center;font-size:.64rem;padding:.16rem .52rem;border-radius:8px;font-weight:700;letter-spacing:.04em}
+.b-green{background:#e8f5ee;border:1px solid #a3d4b5;color:var(--green)}
+.b-red{background:#fff0f0;border:1px solid #f5a0a0;color:var(--red)}
+.b-orange{background:#fff8e8;border:1px solid #f0c870;color:var(--barn)}
+.b-blue{background:#e8f4fd;border:1px solid #90c8e8;color:var(--blue)}
+.b-gold{background:#fdf4d0;border:1px solid var(--straw);color:var(--barn)}
+
+@keyframes loginPulse{0%,100%{transform:scale(1);box-shadow:none}50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(122,74,26,.3)}}
+/* ════════ TOAST ════════ */
+#toast{
+  position:fixed;bottom:2rem;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  z-index:9998;background:var(--barn);color:#fff;
+  padding:.82rem 1.7rem;border-radius:14px;font-size:.86rem;
+  box-shadow:0 8px 28px rgba(0,0,0,.22);
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  white-space:nowrap;opacity:0;max-width:88vw;text-align:center;
+}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+#toast.ok{background:var(--green)}
+#toast.err{background:var(--red)}
+#toast.warn{background:var(--wood2)}
+
+/* ════════ MODAL ════════ */
+.overlay{display:none;position:fixed;inset:0;background:rgba(61,43,31,.52);z-index:5000;align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:var(--cream);border:1px solid var(--gray2);border-radius:20px;padding:1.8rem;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{font-family:'Noto Serif TC',serif;font-size:1.2rem;color:var(--barn);margin-bottom:1.2rem}
+.mcl{position:absolute;top:.9rem;right:.9rem;background:none;border:none;color:var(--gray);font-size:1.4rem;cursor:pointer;padding:.2rem .4rem;border-radius:6px;transition:background .2s}
+.mcl:hover{background:var(--gray3)}
+
+/* ════════ SECTION HEADER ════════ */
+.sec-eye{font-size:.68rem;letter-spacing:.28em;color:var(--sage);text-transform:uppercase;margin-bottom:.52rem;font-weight:600}
+.sec-title{font-family:'Noto Serif TC',serif;font-size:clamp(1.4rem,2.6vw,2.1rem);font-weight:900;color:var(--soil);margin-bottom:.6rem}
+.sec-line{width:40px;height:3px;background:linear-gradient(90deg,var(--straw),var(--sage));border-radius:2px;margin-bottom:2rem}
+.reveal{opacity:0;transform:translateY(18px);transition:all .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ══════════════════════════════════
+   HOME PAGE
+══════════════════════════════════ */
+#page-home{background:linear-gradient(180deg,var(--cream) 0%,var(--parch) 100%)}
+
+.hero{
+  min-height:calc(100vh - 62px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:3rem 1.5rem;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 14% 65%,rgba(107,143,94,.14) 0%,transparent 52%),
+    radial-gradient(ellipse at 86% 18%,rgba(249,168,37,.16) 0%,transparent 50%),
+    linear-gradient(160deg,var(--parch) 0%,var(--cream) 55%,rgba(245,240,232,.9) 100%);
+}
+.hero-sun-deco{position:absolute;top:-100px;right:-100px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(249,168,37,.18) 0%,transparent 70%);pointer-events:none}
+.hero-wave-deco{position:absolute;bottom:0;left:0;right:0;pointer-events:none;opacity:.18}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:rgba(255,255,255,.82);border:1px solid rgba(232,184,75,.5);color:var(--wood);
+  padding:.36rem 1.05rem;border-radius:22px;font-size:.72rem;letter-spacing:.16em;
+  margin-bottom:1.6rem;box-shadow:0 2px 10px rgba(122,74,26,.08);
+  animation:fadeUp .7s both;backdrop-filter:blur(4px);
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:900;color:var(--soil);line-height:1.15;margin-bottom:.5rem;animation:fadeUp .7s .08s both}
+.hero h1 em{font-style:normal;color:var(--wood2)}
+.hero-italic{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--wood);opacity:.82;margin-bottom:1.1rem;animation:fadeUp .7s .16s both}
+.hero-desc{max-width:430px;font-size:.87rem;line-height:2;color:var(--text2);margin-bottom:2.8rem;animation:fadeUp .7s .22s both}
+
+/* ═══ 按住說話 MIC (微信/LINE 模式) ═══ */
+.mic-section{
+  animation:fadeUp .7s .3s both;
+  display:flex;flex-direction:column;align-items:center;gap:.8rem;
+  position:relative;z-index:2;
+}
+.mic-outer{position:relative;width:176px;height:176px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mic-ring-a{position:absolute;width:176px;height:176px;border-radius:50%;border:2px solid rgba(232,184,75,.32);animation:ringPulse 2.6s ease-out infinite}
+.mic-ring-b{position:absolute;width:148px;height:148px;border-radius:50%;border:1.5px solid rgba(160,98,42,.2);animation:ringPulse 2.6s ease-out infinite .7s}
+@keyframes ringPulse{0%{transform:scale(.88);opacity:1}100%{transform:scale(1.18);opacity:0}}
+
+.mic-btn{
+  width:116px;height:116px;border-radius:50%;
+  background:linear-gradient(145deg,var(--straw),var(--barn));
+  border:4px solid rgba(255,255,255,.35);
+  cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.28rem;
+  box-shadow:0 8px 30px rgba(122,74,26,.38),inset 0 2px 4px rgba(255,255,255,.22);
+  transition:all .12s ease;
+  position:relative;z-index:1;
+  -webkit-user-select:none;user-select:none;touch-action:none;
+}
+.mic-btn:hover{transform:scale(1.04)}
+.mic-btn.pressing{
+  background:linear-gradient(145deg,#e74c3c,#7b241c);
+  border-color:rgba(255,255,255,.25);
+  transform:scale(.94);
+  box-shadow:0 4px 20px rgba(192,57,43,.55),inset 0 2px 8px rgba(0,0,0,.25);
+}
+.mic-ripple{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28) 0%,transparent 70%);opacity:0;transition:opacity .1s}
+.mic-btn.pressing .mic-ripple{opacity:1}
+.mic-icon{font-size:3rem;line-height:1;transition:transform .12s;pointer-events:none}
+.mic-btn.pressing .mic-icon{transform:scale(.9)}
+.mic-label{font-size:.56rem;color:rgba(255,255,255,.88);letter-spacing:.14em;font-weight:600;pointer-events:none}
+
+/* 指示文字 */
+.mic-instructions{display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.mic-main-hint{font-size:.9rem;color:var(--soil);font-weight:700}
+.mic-sub-hint{font-size:.74rem;color:var(--text2)}
+
+/* 聲波動畫 */
+.waveform{display:none;align-items:center;gap:3px;height:22px}
+.waveform.show{display:flex}
+.wave-bar{width:3px;border-radius:2px;background:var(--red);animation:waveAnim .6s ease-in-out infinite}
+.wave-bar:nth-child(1){height:8px;animation-delay:0s}
+.wave-bar:nth-child(2){height:16px;animation-delay:.1s}
+.wave-bar:nth-child(3){height:22px;animation-delay:.2s}
+.wave-bar:nth-child(4){height:14px;animation-delay:.3s}
+.wave-bar:nth-child(5){height:20px;animation-delay:.4s}
+.wave-bar:nth-child(6){height:10px;animation-delay:.5s}
+.wave-bar:nth-child(7){height:17px;animation-delay:.15s}
+@keyframes waveAnim{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.7)}}
+
+.mic-status{font-size:.78rem;font-weight:600;min-height:1.2rem;transition:opacity .2s;opacity:0}
+.mic-status.show{opacity:1}
+.mic-status.rec{color:var(--red);animation:blinkRec .7s ease infinite}
+@keyframes blinkRec{0%,100%{opacity:1}50%{opacity:.4}}
+.mic-login-note{font-size:.72rem;color:var(--gray);text-align:center}
+.mic-login-note a{color:var(--wood2);cursor:pointer;text-decoration:underline}
+
+/* AI 辨識結果 */
+.ai-result-box{
+  display:none;background:rgba(255,255,255,.94);
+  border:1.5px solid rgba(232,184,75,.5);border-radius:14px;
+  padding:.95rem 1.1rem;max-width:460px;width:100%;
+  backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(122,74,26,.1);
+}
+.ai-result-box.show{display:block;animation:fadeRec .3s ease}
+@keyframes fadeRec{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.ai-result-lbl{font-size:.7rem;color:var(--wood);letter-spacing:.12em;font-weight:700;margin-bottom:.65rem}
+.ai-opts{display:flex;gap:.55rem;flex-wrap:wrap}
+.ai-opt{
+  background:#fff;border:2px solid var(--gray2);border-radius:10px;
+  padding:.6rem .85rem;cursor:pointer;transition:all .2s;
+  min-width:105px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
+.ai-opt:hover{border-color:var(--straw);transform:translateY(-1px)}
+.ai-opt.sel{border-color:var(--green);background:#e8f5ee}
+.ai-opt-name{font-size:.83rem;color:var(--text);font-weight:600}
+.ai-opt-conf{font-size:.64rem;color:var(--wood2);margin-top:.18rem}
+
+/* ── 蔡先生 公益故事 ── */
+.about-section{
+  background:linear-gradient(135deg,var(--soil) 0%,var(--barn) 55%,var(--wood) 100%);
+  padding:5rem 0;overflow:hidden;position:relative;
+}
+.about-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0,transparent 22px,rgba(255,255,255,.018) 22px,rgba(255,255,255,.018) 23px),
+    repeating-linear-gradient(180deg,transparent 0,transparent 50px,rgba(255,255,255,.012) 50px,rgba(255,255,255,.012) 51px);
+}
+.about-layout{display:grid;grid-template-columns:270px 1fr;gap:3.5rem;align-items:start;position:relative;z-index:1}
+.about-portrait{background:rgba(255,255,255,.07);border:1px solid rgba(232,184,75,.28);border-radius:20px;padding:1.8rem;text-align:center}
+.portrait-avatar{font-size:5rem;display:block;margin-bottom:.8rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.portrait-name{font-family:'Noto Serif TC',serif;font-size:1.45rem;font-weight:900;color:var(--wheat);margin-bottom:.25rem}
+.portrait-title{font-size:.74rem;color:rgba(245,214,128,.7);letter-spacing:.12em;margin-bottom:1.3rem}
+.portrait-tags{display:flex;flex-wrap:wrap;gap:.42rem;justify-content:center}
+.p-tag{background:rgba(232,184,75,.14);border:1px solid rgba(232,184,75,.28);color:var(--wheat);font-size:.67rem;padding:.2rem .62rem;border-radius:11px;letter-spacing:.05em}
+
+.about-txt .sec-title{color:var(--cream)}
+.about-txt .sec-eye{color:rgba(107,143,94,.85)}
+.about-txt .sec-line{background:linear-gradient(90deg,var(--straw),rgba(107,143,94,.55))}
+.about-p{font-size:.88rem;line-height:2.1;color:rgba(253,246,227,.76);margin-bottom:.95rem}
+
+.charity-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:1.4rem}
+.charity-card{background:rgba(255,255,255,.065);border:1px solid rgba(232,184,75,.18);border-radius:12px;padding:.95rem}
+.ch-icon{font-size:1.5rem;margin-bottom:.38rem}
+.ch-title{font-size:.8rem;color:var(--wheat);font-weight:700;margin-bottom:.28rem}
+.ch-desc{font-size:.72rem;color:rgba(245,214,128,.62);line-height:1.7}
+
+/* ── 信賴客戶 ── */
+.clients-section{background:var(--gray3);padding:4rem 0;border-top:1px solid var(--gray2);border-bottom:1px solid var(--gray2)}
+.clients-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-top:1.8rem}
+.client-card{background:#fff;border:1px solid var(--gray2);border-radius:14px;padding:1.15rem 1.3rem;display:flex;flex-direction:column;gap:.48rem;box-shadow:0 2px 10px rgba(122,74,26,.05);transition:all .28s}
+.client-card:hover{transform:translateY(-3px);box-shadow:0 6px 22px rgba(122,74,26,.12);border-color:rgba(232,184,75,.45)}
+.c-logo{font-size:1.9rem}
+.c-name{font-family:'Noto Serif TC',serif;font-size:.92rem;font-weight:700;color:var(--barn)}
+.c-type{font-size:.64rem;color:var(--gray);letter-spacing:.07em}
+.c-quote{font-size:.76rem;color:var(--text2);line-height:1.75;font-style:italic;border-left:2px solid var(--straw);padding-left:.65rem;margin-top:.28rem}
+
+/* ── 產品展示 ── */
+.products-section{padding:4rem 0}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1.2rem}
+.prod-card{background:#fff;border:1px solid var(--gray2);border-radius:16px;overflow:hidden;transition:all .32s;box-shadow:0 2px 12px rgba(122,74,26,.06)}
+.prod-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(122,74,26,.14);border-color:rgba(232,184,75,.45)}
+.prod-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+.pi0{background:linear-gradient(135deg,#fef3e0,#fde8c0)}
+.pi1{background:linear-gradient(135deg,#f0fce8,#d8f0c0)}
+.pi2{background:linear-gradient(135deg,#fce8e8,#f8d0c0)}
+.pi3{background:linear-gradient(135deg,#fef8e0,#fdecc0)}
+.pi4{background:linear-gradient(135deg,#e8f8f0,#c8ecd8)}
+.pi5{background:linear-gradient(135deg,#f8f0e8,#f0e0c8)}
+.prod-tag-badge{position:absolute;top:9px;right:9px;font-size:.6rem;padding:.16rem .52rem;border-radius:8px;font-weight:700;letter-spacing:.04em}
+.ptb-hot{background:#fff0f0;color:var(--red);border:1px solid rgba(192,57,43,.22)}
+.ptb-ok{background:#e8f5ee;color:var(--green);border:1px solid rgba(39,112,63,.22)}
+.ptb-im{background:rgba(122,74,26,.1);color:var(--barn);border:1px solid rgba(122,74,26,.18)}
+.prod-body{padding:1rem}
+.prod-name{font-family:'Noto Serif TC',serif;font-size:.98rem;font-weight:700;color:var(--soil);margin-bottom:.22rem}
+.prod-meta{font-size:.7rem;color:var(--gray);margin-bottom:.42rem}
+.prod-price{font-size:1.02rem;color:var(--barn);font-weight:700;margin-bottom:.52rem}
+.prod-price small{font-size:.68rem;color:var(--gray);font-weight:400}
+.prod-desc{font-size:.76rem;color:var(--text2);line-height:1.8;margin-bottom:.75rem}
+.rtabs{display:flex;gap:.25rem;flex-wrap:wrap;margin-bottom:.55rem}
+.rtab{background:var(--gray3);border:1px solid var(--gray2);color:var(--text2);font-size:.67rem;padding:.2rem .6rem;border-radius:11px;cursor:pointer;transition:all .18s;font-family:'Noto Sans TC',sans-serif}
+.rtab:hover,.rtab.active{background:var(--wood2);color:#fff;border-color:var(--wood2)}
+.rpanel{display:none;background:rgba(245,234,208,.48);border:1px solid rgba(232,184,75,.22);border-radius:9px;padding:.75rem;animation:fadeRec .25s ease}
+.rpanel.active{display:block}
+.rstep{display:flex;gap:.4rem;margin-bottom:.28rem;font-size:.72rem;color:var(--text2);line-height:1.7}
+.rsn{min-width:16px;height:16px;background:var(--wood2);color:#fff;border-radius:50%;font-size:.58rem;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;margin-top:2px}
+.add-cart-btn{width:100%;padding:.6rem;background:linear-gradient(135deg,var(--barn),var(--wood));color:#fff;border:none;border-radius:9px;font-family:'Noto Sans TC',sans-serif;font-size:.8rem;cursor:pointer;transition:all .28s;font-weight:600;display:none}
+.add-cart-btn.show{display:block}
+.add-cart-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(122,74,26,.32)}
+
+/* ══════════════════════════════════
+   LOGIN PAGE
+══════════════════════════════════ */
+#page-login{
+  background:
+    radial-gradient(ellipse at 20% 50%,rgba(107,143,94,.11) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 20%,rgba(249,168,37,.13) 0%,transparent 50%),
+    var(--cream);
+}
+.login-wrap{min-height:calc(100vh - 62px);display:flex;align-items:center;justify-content:center;padding:2rem}
+.login-box{background:rgba(255,255,255,.96);border:1px solid var(--gray2);border-radius:22px;padding:2.2rem;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(122,74,26,.12);backdrop-filter:blur(8px)}
+.login-logo{text-align:center;font-size:2.8rem;margin-bottom:.65rem}
+.login-title{font-family:'Noto Serif TC',serif;font-size:1.45rem;font-weight:900;color:var(--barn);text-align:center;margin-bottom:.28rem}
+.login-sub{font-size:.78rem;color:var(--gray);text-align:center;margin-bottom:1.5rem;line-height:1.6}
+
+/* ── 社群快速登入 (Google / Apple / LINE) ── */
+
+
+.divider{display:flex;align-items:center;gap:.8rem;margin:1.1rem 0}
+.divider-line{flex:1;height:1px;background:var(--gray2)}
+.divider-txt{font-size:.72rem;color:var(--gray);letter-spacing:.1em;white-space:nowrap}
+
+.login-tabs{display:flex;background:var(--gray3);border-radius:10px;padding:3px;margin-bottom:1.4rem}
+.ltab{flex:1;padding:.48rem;background:none;border:none;color:var(--gray);font-family:'Noto Sans TC',sans-serif;font-size:.8rem;cursor:pointer;border-radius:8px;transition:all .22s}
+.ltab.active{background:#fff;color:var(--barn);font-weight:700;box-shadow:0 2px 8px rgba(122,74,26,.1)}
+.fpanel{display:none}.fpanel.active{display:block}
+
+.saved-wrap{margin-bottom:1.1rem}
+.saved-lbl{font-size:.7rem;color:var(--gray);letter-spacing:.1em;margin-bottom:.55rem}
+.saved-list{display:flex;flex-direction:column;gap:.38rem}
+.saved-item{display:flex;align-items:center;justify-content:space-between;padding:.58rem .85rem;background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.3);border-radius:10px;cursor:pointer;transition:all .2s}
+.saved-item:hover{border-color:var(--straw);background:rgba(232,184,75,.18)}
+.si-name{font-size:.86rem;color:var(--barn);font-weight:600}
+.si-email{font-size:.7rem;color:var(--gray)}
+
+.remember-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.9rem;font-size:.76rem;color:var(--text2)}
+.remember-row input[type=checkbox]{width:15px;height:15px;accent-color:var(--straw);cursor:pointer}
+
+/* ══════════════════════════════════
+   ORDER PAGE
+══════════════════════════════════ */
+#page-order{background:var(--gray3)}
+.order-hdr{background:#fff;border-bottom:1px solid var(--gray2);padding:1.3rem 0}
+.order-hdr h2{font-family:'Noto Serif TC',serif;font-size:1.35rem;font-weight:900;color:var(--barn)}
+.order-hdr p{font-size:.78rem;color:var(--gray);margin-top:.18rem}
+.order-layout{display:grid;grid-template-columns:1fr 310px;gap:1.4rem;padding:1.4rem 0 3rem}
+
+.order-voice-bar{
+  background:#fff;border:1px solid var(--gray2);border-radius:13px;
+  padding:1.1rem 1.2rem;margin-bottom:1.1rem;
+  display:flex;align-items:center;gap:.95rem;
+  box-shadow:0 2px 10px rgba(122,74,26,.05);
+}
+.ov-btn{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--straw),var(--barn));
+  border:3px solid rgba(255,255,255,.3);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(122,74,26,.25);
+  transition:all .12s;-webkit-user-select:none;user-select:none;touch-action:none;
+}
+.ov-btn:hover{transform:scale(1.08)}
+.ov-btn.pressing{background:linear-gradient(135deg,var(--red),#96281b);transform:scale(.94)}
+.ov-info h4{font-size:.9rem;color:var(--barn);font-weight:700;margin-bottom:.16rem}
+.ov-info p{font-size:.72rem;color:var(--gray)}
+
+.stock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.85rem}
+.scard{background:#fff;border:1.5px solid var(--gray2);border-radius:12px;padding:.85rem .95rem;display:flex;gap:.8rem;align-items:center;cursor:pointer;transition:all .22s;box-shadow:0 1px 6px rgba(122,74,26,.04)}
+.scard:hover{border-color:var(--straw);box-shadow:0 4px 16px rgba(122,74,26,.1);transform:translateY(-1px)}
+.sc-emoji{font-size:2.1rem;flex-shrink:0}
+.sc-info{flex:1;min-width:0}
+.sc-name{font-family:'Noto Serif TC',serif;font-size:.88rem;font-weight:700;color:var(--soil);margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qbar-wrap{margin:.28rem 0}
+.qbar{height:5px;background:var(--gray2);border-radius:3px;overflow:hidden;margin-bottom:.2rem}
+.qfill{height:100%;border-radius:3px}
+.q-ok .qfill{background:var(--green)}
+.q-warn .qfill{background:var(--wood2)}
+.q-low .qfill{background:var(--red)}
+.sc-price{font-size:.82rem;color:var(--barn);font-weight:700}
+
+.cart-panel{background:#fff;border:1px solid var(--gray2);border-radius:14px;padding:1.1rem;position:sticky;top:76px;box-shadow:0 4px 18px rgba(122,74,26,.07)}
+.cart-panel h3{font-family:'Noto Serif TC',serif;font-size:.98rem;color:var(--barn);padding-bottom:.65rem;border-bottom:1px solid var(--gray2);margin-bottom:.85rem}
+.cart-empty{text-align:center;color:var(--gray);font-size:.8rem;padding:1.4rem 0}
+.cart-list{display:flex;flex-direction:column;gap:.55rem;max-height:280px;overflow-y:auto;margin-bottom:.75rem}
+.ci{display:flex;align-items:center;gap:.55rem;padding:.55rem;background:var(--gray3);border-radius:9px}
+.ci-name{flex:1;font-size:.8rem;color:var(--text);font-weight:500}
+.ci-ctrl{display:flex;align-items:center;gap:.3rem}
+.qbtn{width:20px;height:20px;background:var(--gray2);border:none;border-radius:50%;cursor:pointer;font-size:.82rem;display:flex;align-items:center;justify-content:center;transition:background .18s;color:var(--text)}
+.qbtn:hover{background:var(--straw);color:var(--soil)}
+.cart-sub-row{display:flex;justify-content:space-between;font-size:.78rem;color:var(--gray);margin-bottom:.28rem}
+.cart-total-row{display:flex;justify-content:space-between;font-size:.98rem;font-weight:700;color:var(--barn);padding-top:.65rem;border-top:1px solid var(--gray2);margin-bottom:.85rem}
+
+.track-bar{display:flex;align-items:center;margin:.9rem 0}
+.ts{flex:1;text-align:center;position:relative}
+.ts::after{content:'';position:absolute;top:13px;left:50%;right:-50%;height:2px;background:var(--gray2)}
+.ts:last-child::after{display:none}
+.ts-c{width:26px;height:26px;border-radius:50%;border:2px solid var(--gray2);display:flex;align-items:center;justify-content:center;font-size:.78rem;margin:0 auto .28rem;position:relative;z-index:1;background:#fff}
+.ts.done .ts-c{background:var(--green);border-color:var(--green);color:#fff}
+.ts.act .ts-c{background:var(--straw);border-color:var(--straw);color:var(--soil);box-shadow:0 0 0 4px rgba(232,184,75,.22)}
+.ts-lbl{font-size:.62rem;color:var(--gray)}
+.ts.done .ts-lbl,.ts.act .ts-lbl{color:var(--barn);font-weight:600}
+
+/* ══════════════════════════════════
+   ADMIN PAGE
+══════════════════════════════════ */
+#page-admin{background:var(--gray3)}
+.admin-hdr{background:#fff;border-bottom:1px solid var(--gray2);padding:1.1rem 0}
+.admin-hdr h2{font-family:'Noto Serif TC',serif;font-size:1.3rem;font-weight:900;color:var(--barn)}
+.admin-hdr p{font-size:.76rem;color:var(--gray);margin-top:.15rem}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.95rem;margin-bottom:1.4rem;padding-top:1.1rem}
+.kpi{background:#fff;border:1px solid var(--gray2);border-radius:13px;padding:1.1rem;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(122,74,26,.05)}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi.k1::before{background:linear-gradient(90deg,var(--sun),var(--straw))}
+.kpi.k2::before{background:linear-gradient(90deg,var(--wood2),var(--barn))}
+.kpi.k3::before{background:linear-gradient(90deg,var(--green),var(--sage))}
+.kpi.k4::before{background:linear-gradient(90deg,var(--red),#c0392b)}
+.kpi-ico{position:absolute;right:.9rem;top:50%;transform:translateY(-50%);font-size:1.9rem;opacity:.1}
+.kpi-lbl{font-size:.66rem;color:var(--gray);letter-spacing:.1em;margin-bottom:.38rem}
+.kpi-val{font-family:'Noto Serif TC',serif;font-size:1.6rem;font-weight:900;color:var(--soil);line-height:1}
+.kpi-sub{font-size:.65rem;color:var(--gray);margin-top:.28rem}
+
+.atabs{display:flex;gap:.28rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.atab{background:#fff;border:1.5px solid var(--gray2);color:var(--text2);font-size:.78rem;padding:.4rem .9rem;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Noto Sans TC',sans-serif;letter-spacing:.03em;font-weight:500}
+.atab:hover{color:var(--barn);border-color:var(--straw)}
+.atab.active{background:var(--barn);border-color:var(--barn);color:#fff;font-weight:600}
+.apanel{display:none}.apanel.active{display:block}
+
+.tbl{width:100%;border-collapse:collapse;font-size:.8rem}
+.tbl th{padding:.52rem .88rem;text-align:left;font-size:.66rem;letter-spacing:.1em;color:var(--gray);border-bottom:2px solid var(--gray2);font-weight:600;background:var(--gray3)}
+.tbl td{padding:.62rem .88rem;border-bottom:1px solid var(--gray2);color:var(--text);vertical-align:middle}
+.tbl tr:hover td{background:rgba(245,234,208,.35)}
+.si-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:.32rem}
+.si-ok{background:var(--green)}.si-warn{background:var(--wood2)}.si-low{background:var(--red)}
+.abtn{background:var(--gray3);border:1px solid var(--gray2);color:var(--text2);font-size:.68rem;padding:.2rem .58rem;border-radius:7px;cursor:pointer;transition:all .18s;font-family:'Noto Sans TC',sans-serif}
+.abtn:hover{background:rgba(232,184,75,.2);border-color:var(--straw);color:var(--barn)}
+.abtn.danger:hover{background:#fff0f0;border-color:var(--red);color:var(--red)}
+
+.alert-box{background:#fff8f0;border:1px solid rgba(200,133,61,.28);border-radius:12px;padding:.88rem 1rem;margin-bottom:1rem}
+.alert-ttl{font-size:.7rem;color:var(--wood2);letter-spacing:.1em;font-weight:700;margin-bottom:.52rem}
+.alert-r{display:flex;align-items:center;gap:.55rem;padding:.32rem 0;border-bottom:1px solid rgba(200,133,61,.1);font-size:.8rem}
+.alert-r:last-child{border:none}
+
+/* ── 待出貨清單 ── */
+.ship-tabs{display:flex;gap:.4rem;margin-bottom:1rem}
+.ship-tab{background:#fff;border:1.5px solid var(--gray2);color:var(--text2);font-size:.8rem;padding:.42rem .95rem;border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Noto Sans TC',sans-serif;font-weight:500}
+.ship-tab.active{background:var(--barn);border-color:var(--barn);color:#fff;font-weight:600}
+.s-panel{display:none}.s-panel.active{display:block}
+
+.ship-row{display:flex;align-items:flex-start;gap:.75rem;padding:.9rem;background:#fff;border:1px solid var(--gray2);border-radius:12px;margin-bottom:.6rem;box-shadow:0 1px 5px rgba(122,74,26,.04);flex-wrap:wrap}
+.ship-info{flex:1;min-width:180px}
+.ship-client{font-size:.9rem;color:var(--soil);font-weight:700;margin-bottom:.2rem;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+.ship-items{font-size:.72rem;color:var(--gray);margin-bottom:.18rem}
+.ship-meta{font-size:.72rem;color:var(--sage);font-weight:500}
+.ship-meta-del{font-size:.72rem;color:var(--blue);font-weight:500}
+.ship-right{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;flex-shrink:0}
+.ship-amt{font-size:.9rem;color:var(--barn);font-weight:700}
+.ship-confirm-btn{background:linear-gradient(135deg,var(--green),#1e5c3a);border:none;color:#fff;padding:.46rem .95rem;border-radius:9px;font-size:.74rem;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all .28s;white-space:nowrap}
+.ship-confirm-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(39,112,63,.35)}
+.ship-confirm-btn.done{background:#e8f5ee;color:var(--green);border:1px solid var(--green);pointer-events:none}
+.loc-tag{display:inline-flex;align-items:center;gap:.28rem;font-size:.66rem;padding:.14rem .46rem;border-radius:7px;font-weight:600}
+.loc-pickup{background:#fdf4d0;color:var(--barn);border:1px solid rgba(232,184,75,.4)}
+.loc-delivery{background:#e8f4fd;color:var(--blue);border:1px solid rgba(144,200,232,.5)}
+
+/* ── 商品上架管理 ── */
+.listing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1rem;margin-bottom:1.2rem}
+.listing-card{background:#fff;border:1px solid var(--gray2);border-radius:12px;padding:1rem;box-shadow:0 2px 8px rgba(122,74,26,.05);display:flex;gap:.8rem;align-items:flex-start}
+.lc-emoji{font-size:2.2rem;flex-shrink:0;margin-top:.1rem}
+.lc-info{flex:1}
+.lc-name{font-family:'Noto Serif TC',serif;font-size:.92rem;font-weight:700;color:var(--soil);margin-bottom:.22rem}
+.lc-meta{font-size:.7rem;color:var(--gray);margin-bottom:.45rem}
+.lc-actions{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+
+/* ── 財務圖表 ── */
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.rep-card{background:#fff;border:1px solid var(--gray2);border-radius:14px;padding:1.1rem;box-shadow:0 2px 8px rgba(122,74,26,.04)}
+.rep-card h4{font-family:'Noto Serif TC',serif;font-size:.95rem;color:var(--barn);margin-bottom:.85rem}
+.cbars{display:flex;align-items:flex-end;gap:4px;height:105px;padding:0 .3rem}
+.cbar-w{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.cbar{width:100%;border-radius:3px 3px 0 0;cursor:pointer;position:relative;transition:height .6s ease}
+.cbar:hover::after{content:attr(data-v);position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:var(--barn);color:#fff;font-size:.6rem;padding:.1rem .35rem;border-radius:4px;white-space:nowrap}
+.cbar-lbl{font-size:.6rem;color:var(--gray);text-align:center}
+.prow{display:flex;justify-content:space-between;padding:.38rem 0;border-bottom:1px solid var(--gray2);font-size:.8rem}
+.prow.total{font-weight:700;color:var(--barn);border-top:1px solid rgba(122,74,26,.25);border-bottom:none;padding-top:.55rem;margin-top:.2rem}
+.hot-item{display:flex;align-items:center;gap:.65rem;padding:.48rem 0;border-bottom:1px solid var(--gray2)}
+.hot-rank{width:21px;height:21px;background:var(--wood2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff;flex-shrink:0}
+.hot-rank.t3{background:var(--red)}
+.hot-nm{flex:1;font-size:.82rem;color:var(--text)}
+.hot-trend{font-size:.7rem;color:var(--green);font-weight:600}
+
+.crm-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:.45rem;align-items:center;padding:.65rem .88rem;border-bottom:1px solid var(--gray2);font-size:.8rem}
+.crm-row.hdr{font-size:.64rem;color:var(--gray);letter-spacing:.07em;background:var(--gray3);border-radius:9px 9px 0 0}
+.ar-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.45rem;align-items:center;padding:.65rem .88rem;border-bottom:1px solid var(--gray2);font-size:.8rem}
+.ar-row.hdr{font-size:.64rem;color:var(--gray);letter-spacing:.07em;background:var(--gray3)}
+
+/* ══════════════════════════════════
+   LINE BOT
+══════════════════════════════════ */
+#page-line{background:var(--gray3)}
+.line-page-inner{padding:2rem 0 3rem}
+.line-intro{text-align:center;margin-bottom:2rem}
+
+/* 左右雙欄佈局 */
+.line-2col{
+  display:grid;
+  grid-template-columns:1fr 400px;
+  gap:2.5rem;
+  align-items:start;
+  max-width:1000px;
+  margin:0 auto;
+}
+.line-info-col{display:flex;flex-direction:column;gap:1rem}
+.line-info-card{
+  background:#fff;border:1px solid var(--gray2);border-radius:16px;
+  padding:1.1rem 1.2rem;box-shadow:0 2px 10px rgba(122,74,26,.05);
+}
+.lic-title{font-family:'Noto Serif TC',serif;font-size:.92rem;font-weight:700;
+  color:var(--barn);margin-bottom:.75rem;display:flex;align-items:center;gap:.38rem}
+.lic-rows{display:flex;flex-direction:column;gap:.6rem}
+.lic-row{display:flex;align-items:flex-start;gap:.62rem;font-size:.8rem;color:var(--text)}
+.lic-ic{font-size:1.15rem;flex-shrink:0;margin-top:.05rem}
+.lic-sub{font-size:.7rem;color:var(--gray);margin-top:.1rem}
+.cmd-chip{
+  background:rgba(232,184,75,.15);border:1px solid rgba(232,184,75,.4);
+  color:var(--barn);font-size:.72rem;padding:.22rem .65rem;border-radius:12px;
+  font-weight:600;letter-spacing:.03em;
+}
+
+.line-wrap{width:100%;max-width:390px;margin:0 auto;padding:0}
+
+/* RWD: 手機上改回單欄 */
+@media(max-width:860px){
+  .line-2col{grid-template-columns:1fr;gap:1.5rem}
+  .line-info-col{order:2}
+  .line-wrap{order:1;padding:0 1rem}
+}
+.lphone{background:#1a1a1a;border:3px solid #2a2a2a;border-radius:32px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.32)}
+.l-status{background:#1a1a1a;padding:.48rem 1.3rem;display:flex;justify-content:space-between;font-size:.65rem;color:rgba(255,255,255,.48)}
+.l-hdr{background:#00b900;padding:.85rem 1rem;display:flex;align-items:center;gap:.7rem}
+.l-av{width:32px;height:32px;background:rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.l-cn{color:#fff;font-size:.92rem;font-weight:700}
+.l-cs{color:rgba(255,255,255,.7);font-size:.65rem}
+.l-msgs{background:#87ceeb;min-height:350px;max-height:440px;overflow-y:auto;padding:.85rem;display:flex;flex-direction:column;gap:.62rem}
+.lmsg{max-width:82%;display:flex;gap:.42rem;align-items:flex-end}
+.lmsg.bot{align-self:flex-start}.lmsg.user{align-self:flex-end;flex-direction:row-reverse}
+.lbubble{padding:.62rem .9rem;border-radius:16px;font-size:.8rem;line-height:1.6;word-break:break-word}
+.lmsg.bot .lbubble{background:#fff;color:#333;border-radius:4px 16px 16px 16px}
+.lmsg.user .lbubble{background:#00b900;color:#fff;border-radius:16px 4px 16px 16px}
+.l-av-sm{width:25px;height:25px;background:#00b900;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0}
+.ltime{font-size:.57rem;color:rgba(0,0,0,.34)}
+.ai-cfm{background:#fff;border-radius:4px 16px 16px 16px;padding:.72rem;max-width:240px}
+.ai-cfm-t{font-size:.74rem;color:#555;margin-bottom:.48rem}
+.ai-cfm-opts{display:flex;flex-direction:column;gap:.32rem}
+.ai-cfm-opt{background:#e8f5e9;border:1px solid #a5d6a7;border-radius:7px;padding:.36rem .62rem;cursor:pointer;font-size:.74rem;color:#2e7d32;transition:background .18s;font-family:'Noto Sans TC',sans-serif}
+.ai-cfm-opt:hover{background:#c8e6c9}
+
+/* 外部數據連動面板 */
+.ext-data-panel{background:rgba(253,246,227,.95);border:1px solid rgba(232,184,75,.4);border-radius:12px;padding:.9rem 1rem;margin:0 .85rem .65rem;font-size:.75rem}
+.ext-data-title{font-size:.7rem;color:var(--wood);letter-spacing:.1em;font-weight:700;margin-bottom:.55rem}
+.ext-data-row{display:flex;justify-content:space-between;padding:.26rem 0;border-bottom:1px solid rgba(232,184,75,.18);color:var(--soil)}
+.ext-data-row:last-child{border:none}
+.ext-val{font-weight:700;color:var(--barn)}
+.ext-warn{color:var(--red);font-weight:700}
+
+.l-richmenu{background:#f5f5f5;padding:.65rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.32rem;max-height:160px;overflow-y:auto}
+.rmb{background:#fff;border:none;border-radius:7px;padding:.52rem .28rem;cursor:pointer;text-align:center;font-size:.64rem;color:#333;transition:background .18s;font-family:'Noto Sans TC',sans-serif}
+.rmb:hover{background:#e0f5e0}
+.rmb-ic{font-size:1.15rem;display:block;margin-bottom:.16rem}
+.l-inputbar{background:#fff;padding:.62rem .85rem;display:flex;gap:.42rem;align-items:center;border-top:1px solid #e0e0e0}
+.l-input{flex:1;border:1px solid #ddd;border-radius:17px;padding:.4rem .8rem;font-size:.78rem;outline:none;font-family:'Noto Sans TC',sans-serif}
+.l-send{background:#00b900;border:none;color:#fff;width:29px;height:29px;border-radius:50%;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* LINE 按住說話按鈕 */
+.l-vbtn{
+  background:none;border:none;cursor:pointer;font-size:1.25rem;color:#888;flex-shrink:0;
+  -webkit-user-select:none;user-select:none;touch-action:none;
+  transition:transform .1s,color .1s;padding:.2rem;border-radius:50%;
+}
+.l-vbtn.pressing{color:#e74c3c;background:rgba(231,76,60,.1);transform:scale(.9)}
+
+/* ════════ FOOTER ════════ */
+footer{background:linear-gradient(135deg,var(--soil),var(--barn));color:rgba(253,246,227,.65);padding:2.5rem 1.5rem;text-align:center;position:relative;z-index:1}
+.footer-logo{font-family:'Noto Serif TC',serif;font-size:1.1rem;color:var(--wheat);margin-bottom:.75rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.footer-links{display:flex;gap:1.4rem;justify-content:center;list-style:none;margin-bottom:.9rem;flex-wrap:wrap}
+.footer-links a{color:rgba(253,246,227,.45);text-decoration:none;font-size:.74rem;transition:color .2s}
+.footer-links a:hover{color:var(--wheat)}
+footer p{font-size:.72rem}
+
+/* ════════ 角色權限顯示控制 ════════ */
+/* 預設：admin-only 和 client-only 都隱藏 */
+.admin-only  { display:none }
+.client-only { display:none }
+
+/* 遊客：隱藏購物車、叫貨功能 */
+body[data-role="visitor"] .add-cart-btn { display:none !important }
+body[data-role="visitor"] #cart-btn     { display:none !important }
+body[data-role="visitor"] #page-order   { display:none !important }
+body[data-role="visitor"] #page-admin   { display:none !important }
+body[data-role="visitor"] .mic-login-note { display:block !important }
+
+/* 客戶：顯示訂貨功能，隱藏後台 */
+body[data-role="client"] .client-only     { display:block !important }
+body[data-role="client"] #page-admin      { display:none !important }
+body[data-role="client"] .admin-only      { display:none !important }
+body[data-role="client"] .cost-col        { display:none !important }
+body[data-role="client"] .mic-login-note  { display:none !important }
+
+/* 經營者：顯示後台專屬內容，隱藏客戶購物功能 */
+body[data-role="admin"] .admin-only      { display:block !important }
+body[data-role="admin"] #cart-btn        { display:none !important }
+body[data-role="admin"] .add-cart-btn    { display:none !important }
+body[data-role="admin"] .client-only     { display:none !important }
+body[data-role="admin"] .mic-login-note  { display:none !important }
+
+/* 首頁 Hero：客戶顯示「叫貨」說明，遊客顯示「請登入」 */
+.hero-client-msg  { display:none }
+.hero-visitor-msg { display:none }
+body[data-role="client"] .hero-client-msg  { display:block }
+body[data-role="visitor"] .hero-visitor-msg { display:block }
+
+/* ════════ BOTTOM TAB BAR (手機專用) ════════ */
+.bottom-tabs{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:1000;
+  background:rgba(253,246,227,.97);border-top:2px solid rgba(232,184,75,.38);
+  padding:.4rem 0 calc(.4rem + env(safe-area-inset-bottom));
+  backdrop-filter:blur(16px);
+  box-shadow:0 -2px 14px rgba(122,74,26,.1);
+}
+.btabs-row{display:flex;align-items:stretch}
+.btab{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.12rem;padding:.28rem .2rem;background:none;border:none;cursor:pointer;
+  color:var(--gray);font-family:'Noto Sans TC',sans-serif;font-size:.58rem;
+  letter-spacing:.02em;transition:color .18s;position:relative;
+}
+.btab.active{color:var(--barn)}
+.btab-ic{font-size:1.25rem;line-height:1}
+.btab-dot{position:absolute;top:4px;right:calc(50% - 14px);width:7px;height:7px;background:var(--red);border-radius:50%;display:none}
+.btab-dot.show{display:block}
+@media(max-width:860px){
+  .bottom-tabs{display:block}
+  .page{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+}
+/* ════════ RWD ════════ */
+@media(max-width:860px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .about-layout{grid-template-columns:1fr;gap:2rem}
+  .order-layout{grid-template-columns:1fr}
+  .rep-grid{grid-template-columns:1fr}
+  .crm-row{grid-template-columns:1fr 1fr auto;font-size:.75rem}
+  .ar-row{grid-template-columns:1fr 1fr auto;font-size:.75rem}
+  .charity-grid{grid-template-columns:1fr 1fr}
+  .listing-grid{grid-template-columns:1fr}
+  .ship-row{flex-direction:column}
+  .ship-right{flex-direction:row;align-self:flex-end}
+}
+@media(max-width:540px){
+  nav{padding:0 .9rem}
+  .logo-name{font-size:.95rem}
+  .logo-sub{display:none}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .kpi-val{font-size:1.35rem}
+  .hero h1{font-size:2rem}
+  .container{padding:0 1rem}
+  .hero{padding:2.5rem 1rem}
+  .mic-btn{width:104px;height:104px}
+  .mic-icon{font-size:2.6rem}
+  .prod-grid{grid-template-columns:1fr}
+  .charity-grid{grid-template-columns:1fr}
+  .crm-row{grid-template-columns:1fr 1fr}
+  .crm-row span:nth-child(4){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- PWA Banner -->
+<div id="pwa-banner">
+  <div><strong>📲 加入主螢幕</strong><p>像 App 一樣快速開啟，免下載</p></div>
+  <button class="pwa-ab" onclick="installPWA()">立即加入</button>
+  <button class="pwa-x" onclick="document.getElementById('pwa-banner').classList.remove('show')">✕</button>
+</div>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="logo-mark">
+      <!-- 雞肉造型 SVG LOGO -->
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="14" cy="17" rx="8.5" ry="7" fill="rgba(255,255,255,0.92)"/>
+        <circle cx="14" cy="10" r="5.5" fill="rgba(255,255,255,0.92)"/>
+        <path d="M11 8.5 Q9 5 7 6 Q8 8 10 8.5" fill="#f9a825"/>
+        <path d="M10.5 8.5 Q9 6 7 5.5 Q6.5 3.5 8.5 3 Q11 3.5 11.5 5.5" fill="#f9a825"/>
+        <circle cx="16.5" cy="9.2" r="1.1" fill="#3d2b1f"/>
+        <path d="M9.5 22 Q8.5 25 10.5 26 Q12.5 25 11.5 22" fill="rgba(255,255,255,0.75)"/>
+        <path d="M16 22 Q17 25 15.5 26 Q13.5 25 14.5 22" fill="rgba(255,255,255,0.75)"/>
+      </svg>
+    </div>
+    <div class="logo-txt">
+      <div class="logo-name">發海冷凍食品</div>
+      <div class="logo-sub">FA HAI FROZEN FOOD TRADE</div>
+    </div>
+  </a>
+
+  <div class="nav-links">
+    <button class="navbtn active" id="nb-home" onclick="showPage('home')">首頁</button>
+    <button class="navbtn" id="nb-order" onclick="showPage('order')" style="display:none">訂貨</button>
+    <button class="navbtn" id="nb-admin" onclick="showPage('admin')" style="display:none">管理後台</button>
+    <button class="navbtn" id="nb-line" onclick="showPage('line')">💬 LINE</button>
+  </div>
+
+  <div class="nav-right">
+    <span class="role-chip rc-v" id="role-badge">遊客</span>
+    <div class="cart-wrap" style="display:none" id="cart-btn" onclick="goToCart()">🛒<span class="cart-dot" id="cart-count">0</span></div>
+    <button class="nav-login-btn" onclick="showPage('login')" id="btn-login">登入</button>
+    <button class="nav-logout-btn" onclick="logout()" id="btn-logout" style="display:none">登出</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-nav" id="mobile-nav">
+  <button class="navbtn" onclick="showPage('home');closeMenu()">🏠 首頁</button>
+  <button class="navbtn" id="mb-order" onclick="showPage('order');closeMenu()" style="display:none">🛒 訂貨</button>
+  <button class="navbtn" id="mb-admin" onclick="showPage('admin');closeMenu()" style="display:none">⚙️ 管理後台</button>
+  <button class="navbtn" onclick="showPage('line');closeMenu()">💬 LINE 機器人</button>
+  <button class="navbtn" onclick="showPage('login');closeMenu()" id="mb-login">🔑 登入</button>
+  <button class="navbtn" onclick="logout();closeMenu()" id="mb-logout" style="display:none">🚪 登出</button>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: HOME
+═══════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-sun-deco"></div>
+    <!-- 底部波浪裝飾 -->
+    <svg class="hero-wave-deco" viewBox="0 0 1440 180" xmlns="http://www.w3.org/2000/svg" style="position:absolute;bottom:0;left:0;width:100%;height:120px">
+      <path d="M0,100 Q360,40 720,95 Q1080,150 1440,60 L1440,180 L0,180 Z" fill="rgba(107,143,94,0.3)"/>
+      <path d="M0,130 Q400,75 800,118 Q1100,155 1440,88 L1440,180 L0,180 Z" fill="rgba(232,184,75,0.22)"/>
+    </svg>
+
+    <!-- 經營者專屬歡迎卡 -->
+    <div class="admin-only" style="animation:fadeUp .6s both">
+      <div style="background:linear-gradient(135deg,var(--barn),var(--wood));color:#fff;border-radius:18px;padding:1.4rem 2rem;text-align:center;margin-bottom:1.5rem;box-shadow:0 8px 28px rgba(122,74,26,.35)">
+        <div style="font-size:2rem;margin-bottom:.4rem">👨‍🍳</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:1.3rem;font-weight:900;margin-bottom:.3rem">蔡先生，早安！</div>
+        <div style="font-size:.82rem;opacity:.85;margin-bottom:1rem" id="admin-welcome-date"></div>
+        <div style="display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);padding:.5rem 1.1rem;font-size:.82rem" onclick="showPage('admin');updateBtabs('admin')">⚙️ 進入後台</button>
+          <button class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);padding:.5rem 1.1rem;font-size:.82rem" onclick="showPage('line');updateBtabs('line')">💬 LINE 助理</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-badge client-only">🌾 直送產地 · 急速冷凍 · 蔡先生親自把關</div>
+    <h1>發海<em>冷凍</em>食品</h1>
+    <p class="hero-italic">Warm Heart · Fresh Taste · Honest Trade</p>
+    <p class="hero-desc">進出口貿易三十年誠信口碑，雞豬為主、牛魚羊調理品俱全<br>松山高中、國賓飯店長期信賴，量大享批發優惠</p>
+
+    <!-- ═══ 按住說話麥克風 (微信/LINE 模式) ═══ -->
+    <div class="mic-section client-only" id="mic-section">
+      <div class="mic-outer">
+        <div class="mic-ring-a"></div>
+        <div class="mic-ring-b"></div>
+        <button class="mic-btn" id="hero-mic"
+          onmousedown="startMic('hero')" onmouseup="endMic('hero')" onmouseleave="endMic('hero')"
+          ontouchstart="startMic('hero')" ontouchend="endMic('hero')">
+          <div class="mic-ripple"></div>
+          <span class="mic-icon">🎤</span>
+          <span class="mic-label">HOLD TO SPEAK</span>
+        </button>
+      </div>
+
+      <div class="mic-instructions">
+        <span class="mic-main-hint">📢 按住說話，放開傳送</span>
+        <span class="mic-sub-hint">說「我要五箱雞腿」即可叫貨</span>
+        <div style="height:24px;display:flex;align-items:center;gap:.5rem;margin-top:.1rem">
+          <div class="waveform" id="hero-wave">
+            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
+          <span class="mic-status" id="hero-status"></span>
+        </div>
+        <span class="mic-login-note" id="mic-login-note">尚未登入？<a onclick="showPage('login')">點此登入</a>後即可語音叫貨</span>
+      </div>
+    </div>
+    <div class="ai-result-box" id="hero-ai-result" style="margin-top:1rem"></div>
+  </div>
+
+  <!-- 蔡先生故事 -->
+  <div class="about-section">
+    <div class="container">
+      <div class="about-layout reveal">
+        <div class="about-portrait">
+          <span class="portrait-avatar">👨‍🍳</span>
+          <div class="portrait-name">蔡 先 生</div>
+          <div class="portrait-title">發海冷凍食品 · 創辦人 / 負責人</div>
+          <div class="portrait-tags">
+            <span class="p-tag">三十年貿易資歷</span>
+            <span class="p-tag">熱心公益</span>
+            <span class="p-tag">廟堂義工</span>
+            <span class="p-tag">資源回收推手</span>
+          </div>
+        </div>
+        <div class="about-txt">
+          <div class="sec-eye">關於我們</div>
+          <h2 class="sec-title">不只是食品貿易<br>更是溫暖人心的事業</h2>
+          <div class="sec-line"></div>
+          <p class="about-p">蔡先生深耕冷凍食品進出口貿易三十年，以「誠信、品質、服務」為本，從雞豬肉品到調理加工食品，建立遍及中台灣的供應網絡。國賓飯店、松山高中等知名單位長期信賴合作，是業界口碑卓著的批發商。</p>
+          <p class="about-p">生意之外，蔡先生長年投身社區公益，默默付出從未中斷。他深信做生意與回饋社會並行不悖，是街坊鄰里最敬重的長輩。</p>
+          <div class="charity-grid">
+            <div class="charity-card">
+              <div class="ch-icon">♻️</div>
+              <div class="ch-title">資源回收 · 回饋社區</div>
+              <div class="ch-desc">長年推動資源回收，所得全數回饋社區，落實環保與鄰里共好。</div>
+            </div>
+            <div class="charity-card">
+              <div class="ch-icon">🍱</div>
+              <div class="ch-title">愛心食材 · 贈予弱勢</div>
+              <div class="ch-desc">定期捐贈優質冷凍食材予中低收入戶、國小國中及孤兒院，讓溫暖上桌。</div>
+            </div>
+            <div class="charity-card">
+              <div class="ch-icon">🏮</div>
+              <div class="ch-title">廟堂義工 · 助人解惑</div>
+              <div class="ch-desc">於在地廟堂擔任義工，以人生智慧幫助民眾解決疑難，安定人心廣結善緣。</div>
+            </div>
+            <div class="charity-card">
+              <div class="ch-icon">🤝</div>
+              <div class="ch-title">關懷孤兒 · 傳遞希望</div>
+              <div class="ch-desc">長期提供物資給周邊孤兒院，讓每個孩子感受到社會的溫暖與關愛。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 信賴客戶 -->
+  <div class="clients-section">
+    <div class="container">
+      <div class="reveal">
+        <div class="sec-eye">合作夥伴</div>
+        <h2 class="sec-title">長期信賴客戶</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="clients-grid reveal" id="clients-grid"></div>
+    </div>
+  </div>
+
+  <!-- 產品 -->
+  <div class="products-section">
+    <div class="container">
+      <div class="reveal">
+        <div class="sec-eye">精選品項</div>
+        <h2 class="sec-title">主要進口商品</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="prod-grid" id="prod-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: LOGIN
+═══════════════════════════ -->
+<div class="page" id="page-login">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-logo">🐔</div>
+      <h2 class="login-title">發海冷凍食品</h2>
+      <p class="login-sub">登入後可直接按住麥克風叫貨<br>免重複輸入帳密，一鍵快速下單</p>
+
+
+
+      <div class="login-tabs">
+        <button class="ltab active" onclick="switchLTab('in')">會員登入</button>
+        <button class="ltab" onclick="switchLTab('up')">新客戶申請</button>
+      </div>
+
+      <!-- 登入表單 -->
+      <div class="fpanel active" id="fpanel-in">
+        <div class="fgroup">
+          <label>電子信箱</label>
+          <input type="email" id="login-email" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="fgroup">
+          <label>密碼</label>
+          <input type="password" id="login-password" placeholder="請輸入密碼" autocomplete="current-password">
+        </div>
+        <div id="login-error" style="display:none;color:var(--red);font-size:.78rem;margin-bottom:.6rem;padding:.5rem .75rem;background:#fff0f0;border-radius:8px"></div>
+        <button class="btn btn-barn btn-block btn-lg" id="login-btn" onclick="doEmailLogin()">登入</button>
+        <div style="text-align:center;margin-top:.8rem">
+          <a onclick="showForgotPw()" style="font-size:.76rem;color:var(--wood);cursor:pointer;text-decoration:underline">忘記密碼？</a>
+        </div>
+      </div>
+
+      <!-- 新客戶申請表單 -->
+      <div class="fpanel" id="fpanel-up">
+        <div class="fgroup"><label>公司 / 姓名 *</label><input type="text" id="reg-name" placeholder="例：大洋餐飲 陳先生"></div>
+        <div class="fgroup"><label>電子信箱 *</label><input type="email" id="reg-email" placeholder="your@email.com" autocomplete="email"></div>
+        <div class="fgroup"><label>聯絡電話</label><input type="tel" id="reg-phone" placeholder="0912-345-678"></div>
+        <div class="fgroup"><label>密碼 *</label><input type="password" id="reg-password" placeholder="至少 8 位英數字" autocomplete="new-password"></div>
+        <div class="fgroup"><label>主要採購品項</label>
+          <select id="reg-category">
+            <option>雞肉類</option><option>豬肉類</option><option>牛羊肉類</option>
+            <option>水產類</option><option>調理加工品</option><option>綜合（多項）</option>
+          </select>
+        </div>
+        <div id="reg-error" style="display:none;color:var(--red);font-size:.78rem;margin-bottom:.6rem;padding:.5rem .75rem;background:#fff0f0;border-radius:8px"></div>
+        <button class="btn btn-barn btn-block" id="reg-btn" onclick="doEmailRegister()">送出申請</button>
+        <p style="font-size:.72rem;color:var(--gray);text-align:center;margin-top:.6rem">申請後蔡先生審核通過即可登入</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: ORDER
+═══════════════════════════ -->
+<div class="page" id="page-order">
+  <div class="order-hdr">
+    <div class="container">
+      <h2>🛒 線上訂貨</h2>
+      <p>點選商品，或按住麥克風語音叫貨</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="order-layout">
+      <!-- 左側 -->
+      <div>
+        <div class="order-voice-bar">
+          <button class="ov-btn" id="order-mic"
+            onmousedown="startMic('order')" onmouseup="endMic('order')" onmouseleave="endMic('order')"
+            ontouchstart="startMic('order')" ontouchend="endMic('order')">🎤</button>
+          <div class="ov-info">
+            <h4>按住說話，放開傳送</h4>
+            <p>說「我要十箱雞腿」AI 自動加入購物車</p>
+          </div>
+          <div class="waveform" id="order-wave" style="margin-left:auto">
+            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            <div class="wave-bar"></div><div class="wave-bar"></div>
+          </div>
+        </div>
+        <div class="ai-result-box" id="order-ai-result" style="margin-bottom:.9rem"></div>
+
+        <h3 style="font-family:'Noto Serif TC',serif;font-size:1.06rem;color:var(--barn);margin-bottom:.85rem">即時庫存</h3>
+        <div class="stock-grid" id="stock-grid"></div>
+
+        <div style="margin-top:1.8rem">
+          <h3 style="font-family:'Noto Serif TC',serif;font-size:1.06rem;color:var(--barn);margin-bottom:.85rem">我的訂單</h3>
+          <div class="card" style="margin-bottom:.7rem">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.55rem">
+              <div><span style="font-weight:700;color:var(--barn)">訂單 #2024031</span><span style="font-size:.7rem;color:var(--gray);margin-left:.65rem">2024/03/15</span></div>
+              <span class="badge b-blue">配送中</span>
+            </div>
+            <div style="font-size:.76rem;color:var(--text2);margin-bottom:.65rem">去骨雞腿 × 10箱、豬腳中段 × 5箱</div>
+            <div class="track-bar">
+              <div class="ts done"><div class="ts-c">✓</div><div class="ts-lbl">備貨</div></div>
+              <div class="ts act"><div class="ts-c">🚚</div><div class="ts-lbl">送貨中</div></div>
+              <div class="ts"><div class="ts-c">📦</div><div class="ts-lbl">已送達</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><span style="font-weight:700;color:var(--barn)">訂單 #2024028</span><span style="font-size:.7rem;color:var(--gray);margin-left:.65rem">2024/03/01</span></div>
+              <span class="badge b-green">已送達</span>
+            </div>
+            <div style="font-size:.76rem;color:var(--text2);margin:.45rem 0">蝦仁 × 8箱、薯餅 × 4箱</div>
+            <button class="btn btn-sun btn-sm" onclick="reorder()">🔄 一鍵回購</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 購物車 -->
+      <div>
+        <div class="cart-panel">
+          <h3>🛒 購物車</h3>
+          <div class="cart-empty" id="cart-empty">尚未加入商品<br><span style="font-size:1.8rem;display:block;margin-top:.4rem">❄️</span></div>
+          <div class="cart-list" id="cart-list"></div>
+          <div id="cart-total-area" style="display:none">
+            <div class="cart-sub-row"><span>小計</span><span id="cart-sub-val">$0</span></div>
+            <div class="cart-sub-row"><span>運費</span><span>另計</span></div>
+            <div class="cart-total-row"><span>合計</span><span id="cart-total-val">$0</span></div>
+            <button class="btn btn-barn btn-block btn-lg" onclick="confirmOrder()">確認送出訂單</button>
+            <button class="btn btn-outline btn-block btn-sm" style="margin-top:.45rem;border-radius:10px" onclick="clearCart()">清空購物車</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: ADMIN
+═══════════════════════════ -->
+<div class="page" id="page-admin">
+  <div class="admin-hdr">
+    <div class="container"><h2>⚙️ 管理後台</h2><p id="admin-date-lbl"></p></div>
+  </div>
+  <div class="container" style="padding-top:1.1rem;padding-bottom:3rem">
+    <div class="kpi-row">
+      <div class="kpi k1"><div class="kpi-ico">💰</div><div class="kpi-lbl">本月營業額</div><div class="kpi-val">$268,400</div><div class="kpi-sub">↑ 8% 較上月</div></div>
+      <div class="kpi k2"><div class="kpi-ico">📦</div><div class="kpi-lbl">庫存品項</div><div class="kpi-val">38</div><div class="kpi-sub">3項低庫存警示</div></div>
+      <div class="kpi k3"><div class="kpi-ico">🚚</div><div class="kpi-lbl">待出貨單</div><div class="kpi-val">5</div><div class="kpi-sub">本月已交 62 張</div></div>
+      <div class="kpi k4"><div class="kpi-ico">💳</div><div class="kpi-lbl">應收帳款</div><div class="kpi-val">$87,600</div><div class="kpi-sub">4家客戶未收款</div></div>
+    </div>
+
+    <div class="atabs">
+      <button class="atab active" onclick="switchATab('inv')">📦 庫存管理</button>
+      <button class="atab" onclick="switchATab('inbound')">🎤 語音進貨</button>
+      <button class="atab" onclick="switchATab('shipment')">🚚 待出貨清單</button>
+      <button class="atab" onclick="switchATab('listing')">🆙 商品上架</button>
+      <button class="atab" onclick="switchATab('reports')">📊 財務報表</button>
+      <button class="atab" onclick="switchATab('crm')">👥 客戶管理</button>
+      <button class="atab" onclick="switchATab('ar')">💳 應收帳款</button>
+    </div>
+
+    <!-- 庫存管理 -->
+    <div class="apanel active" id="apanel-inv">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem;flex-wrap:wrap;gap:.55rem">
+        <h3 style="font-family:'Noto Serif TC',serif;color:var(--barn);font-size:1.02rem">即時庫存</h3>
+        <div style="display:flex;gap:.45rem">
+          <button class="btn btn-sun btn-sm" onclick="openModal('modal-addprod')">＋ 新增品項</button>
+          <button class="btn btn-outline btn-sm" onclick="showToast('庫存報表已下載','ok')">📥 匯出</button>
+        </div>
+      </div>
+      <div class="alert-box" id="alert-box-content"><div style="color:var(--gray);font-size:.8rem">⏳ 載入中…</div></div>
+      <div style="background:#fff;border:1px solid var(--gray2);border-radius:13px;overflow:auto;box-shadow:0 2px 8px rgba(122,74,26,.04)">
+        <table class="tbl"><thead><tr><th>編號</th><th>品名</th><th>供應商</th><th>庫存</th><th>重量</th><th class="cost-col">成本</th><th>售價</th><th>狀態</th><th>操作</th></tr></thead><tbody id="inv-tbody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- 語音進貨 -->
+    <div class="apanel" id="apanel-inbound">
+      <div style="background:#fff;border:1px solid var(--gray2);border-radius:14px;padding:1.2rem;margin-bottom:1.1rem;box-shadow:0 2px 8px rgba(122,74,26,.05)">
+        <h4 style="font-family:'Noto Serif TC',serif;color:var(--barn);margin-bottom:.65rem">🎤 語音進貨（按住說話）</h4>
+        <p style="font-size:.78rem;color:var(--gray);margin-bottom:.8rem">說出品名與數量，AI 自動比對資料庫入庫</p>
+        <div style="display:flex;gap:.95rem;align-items:center;flex-wrap:wrap">
+          <button class="ov-btn" id="admin-mic"
+            onmousedown="startMic('admin')" onmouseup="endMic('admin')" onmouseleave="endMic('admin')"
+            ontouchstart="startMic('admin')" ontouchend="endMic('admin')">🎤</button>
+          <div>
+            <p style="font-size:.88rem;color:var(--barn);font-weight:700">按住說話，放開辨識</p>
+            <p style="font-size:.72rem;color:var(--gray)">例：「紅龍雞腿一百箱」</p>
+            <div class="waveform" id="admin-wave" style="margin-top:.38rem">
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ai-result-box" id="admin-ai-result" style="margin-top:.8rem"></div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--gray2);border-radius:14px;padding:1.2rem;box-shadow:0 2px 8px rgba(122,74,26,.05)">
+        <h4 style="font-family:'Noto Serif TC',serif;color:var(--barn);margin-bottom:.65rem">📷 拍照入庫（OCR）</h4>
+        <div style="border:2px dashed var(--gray2);border-radius:11px;padding:1.8rem;text-align:center;cursor:pointer;transition:all .22s"
+          onclick="simulateOCR()" onmouseover="this.style.borderColor='var(--straw)'" onmouseout="this.style.borderColor='var(--gray2)'">
+          <div style="font-size:2.8rem;margin-bottom:.4rem">📸</div>
+          <p style="font-size:.84rem;color:var(--text2)">點此拍照或上傳圖片</p>
+          <p style="font-size:.7rem;color:var(--gray);margin-top:.28rem">支援 JPG、PNG，最大 10MB</p>
+        </div>
+        <div class="ai-result-box" id="ocr-result" style="margin-top:.8rem"></div>
+      </div>
+    </div>
+
+    <!-- ═══ 待出貨清單（自取 / 快遞分類）═══ -->
+    <div class="apanel" id="apanel-shipment">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;flex-wrap:wrap;gap:.55rem">
+        <h3 style="font-family:'Noto Serif TC',serif;color:var(--barn);font-size:1.02rem">待出貨清單</h3>
+        <p style="font-size:.74rem;color:var(--gray)">確認後自動扣庫存 + 計入應收 + 傳 PDF 至 LINE</p>
+      </div>
+      <div class="ship-tabs">
+        <button class="ship-tab active" onclick="switchShipTab('pickup')">🏪 自取貨物（3筆）</button>
+        <button class="ship-tab" onclick="switchShipTab('delivery')">🚚 快遞出貨（2筆）</button>
+      </div>
+
+      <!-- 自取 -->
+      <div class="s-panel active" id="spanel-pickup">
+        <div class="ship-row">
+          <div class="ship-info">
+            <div class="ship-client">OUT-001 — 大洋餐飲 <span class="loc-tag loc-pickup">🏪 自取</span></div>
+            <div class="ship-items">去骨雞腿×15箱、薯餅×20箱</div>
+            <div class="ship-meta">📍 儲位：B區 3排 08號 &nbsp;·&nbsp; 預約：3/20 上午 10:00</div>
+          </div>
+          <div class="ship-right">
+            <div class="ship-amt">$36,400</div>
+            <button class="ship-confirm-btn" onclick="confirmShip(this,'大洋餐飲')">✓ 確認取貨</button>
+          </div>
+        </div>
+        <div class="ship-row">
+          <div class="ship-info">
+            <div class="ship-client">OUT-003 — 晶華美食廣場 <span class="loc-tag loc-pickup">🏪 自取</span></div>
+            <div class="ship-items">去骨雞腿×10箱、雞丁×8箱</div>
+            <div class="ship-meta">📍 儲位：A區 1排 04號 &nbsp;·&nbsp; 預約：3/21 下午 14:00</div>
+          </div>
+          <div class="ship-right">
+            <div class="ship-amt">$24,160</div>
+            <button class="ship-confirm-btn" onclick="confirmShip(this,'晶華美食廣場')">✓ 確認取貨</button>
+          </div>
+        </div>
+        <div class="ship-row">
+          <div class="ship-info">
+            <div class="ship-client">OUT-005 — 松山高中 <span class="loc-tag loc-pickup">🏪 自取</span></div>
+            <div class="ship-items">薯餅×30箱、調理包×20箱</div>
+            <div class="ship-meta">📍 儲位：C區 2排 12號 &nbsp;·&nbsp; 預約：3/22 上午 09:30</div>
+          </div>
+          <div class="ship-right">
+            <div class="ship-amt">$28,800</div>
+            <button class="ship-confirm-btn" onclick="confirmShip(this,'松山高中')">✓ 確認取貨</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 快遞 -->
+      <div class="s-panel" id="spanel-delivery">
+        <div class="ship-row">
+          <div class="ship-info">
+            <div class="ship-client">OUT-002 — 國賓飯店 <span class="loc-tag loc-delivery">🚚 快遞</span></div>
+            <div class="ship-items">白蝦L×10箱、雞丁×12箱</div>
+            <div class="ship-meta-del">📮 台北市中山區中山北路二段63號 &nbsp;·&nbsp; 連絡：02-2551-3456</div>
+          </div>
+          <div class="ship-right">
+            <div class="ship-amt">$28,840</div>
+            <button class="ship-confirm-btn" onclick="confirmShip(this,'國賓飯店')">✓ 確認出貨</button>
+          </div>
+        </div>
+        <div class="ship-row">
+          <div class="ship-info">
+            <div class="ship-client">OUT-004 — 老爺餐廳 <span class="loc-tag loc-delivery">🚚 快遞</span></div>
+            <div class="ship-items">豬腳中段×8箱、調理包×15箱</div>
+            <div class="ship-meta-del">📮 台北市南京東路三段199號 &nbsp;·&nbsp; 連絡：02-2712-0808</div>
+          </div>
+          <div class="ship-right">
+            <div class="ship-amt">$14,130</div>
+            <button class="ship-confirm-btn" onclick="confirmShip(this,'老爺餐廳')">✓ 確認出貨</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ 商品上架管理 ═══ -->
+    <div class="apanel" id="apanel-listing">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem;flex-wrap:wrap;gap:.55rem">
+        <h3 style="font-family:'Noto Serif TC',serif;color:var(--barn);font-size:1.02rem">商品上架管理</h3>
+        <button class="btn btn-sun btn-sm" onclick="openNewListing()">＋ 新增上架品項</button>
+      </div>
+      <div class="listing-grid" id="listing-grid"></div>
+    </div>
+
+    <!-- 財務報表 -->
+    <div class="apanel" id="apanel-reports">
+      <div class="rep-grid">
+        <div class="rep-card"><h4>📈 本月銷售走勢</h4><div class="cbars" id="sales-chart"></div></div>
+        <div class="rep-card">
+          <h4>🔥 熱點補貨預測</h4>
+          <p style="font-size:.7rem;color:var(--gray);margin-bottom:.7rem">連續三週熱銷自動標記</p>
+          <div id="hot-list"></div>
+        </div>
+        <div class="rep-card">
+          <h4>💰 損益分析</h4>
+          <div class="prow"><span>進貨成本</span><span style="color:var(--red)">−$148,200</span></div>
+          <div class="prow"><span>銷售金額</span><span style="color:var(--green)">+$268,400</span></div>
+          <div class="prow"><span>倉儲運費</span><span style="color:var(--red)">−$11,800</span></div>
+          <div class="prow"><span>其他費用</span><span style="color:var(--red)">−$7,600</span></div>
+          <div class="prow total"><span>本月淨利</span><span style="color:var(--green)">$100,800</span></div>
+          <button class="btn btn-barn btn-sm" style="margin-top:.9rem;width:100%" onclick="showToast('📄 報表 PDF 已傳送至 LINE','ok')">📤 傳至 LINE</button>
+        </div>
+        <div class="rep-card">
+          <h4>📦 進銷存摘要</h4>
+          <div class="prow"><span>期初庫存值</span><span>$204,500</span></div>
+          <div class="prow"><span>本月進貨</span><span style="color:var(--blue)">+$148,200</span></div>
+          <div class="prow"><span>本月出貨成本</span><span style="color:var(--red)">−$140,600</span></div>
+          <div class="prow total"><span>期末庫存值</span><span>$212,100</span></div>
+          <div style="margin-top:.85rem;padding:.72rem;background:rgba(245,234,208,.6);border:1px solid rgba(232,184,75,.3);border-radius:9px;font-size:.74rem;color:var(--barn)">
+            💡 AI 預測：下月建議補進去骨雞腿 +40箱、白蝦 +25箱
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 客戶管理 -->
+    <div class="apanel" id="apanel-crm">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem;flex-wrap:wrap;gap:.55rem">
+        <h3 style="font-family:'Noto Serif TC',serif;color:var(--barn);font-size:1.02rem">客戶管理</h3>
+        <button class="btn btn-sun btn-sm" onclick="showToast('已推播補貨提醒至所有客戶','ok')">📲 批次推播</button>
+      </div>
+      <div style="background:#fff;border:1px solid var(--gray2);border-radius:13px;overflow:auto">
+        <div class="crm-row hdr"><span>客戶名稱</span><span>本月訂單</span><span>累計金額</span><span>訂購週期</span><span>操作</span></div>
+        <div class="crm-row"><span style="font-weight:700;color:var(--barn)">松山高中</span><span>6 筆</span><span style="color:var(--barn);font-weight:700">$58,200</span><span style="font-size:.72rem;color:var(--gray)">每月初</span><span><button class="abtn" onclick="showToast('已推播','ok')">推播</button></span></div>
+        <div class="crm-row"><span style="font-weight:700;color:var(--barn)">國賓飯店</span><span>10 筆</span><span style="color:var(--barn);font-weight:700">$96,400</span><span style="font-size:.72rem;color:var(--gray)">每週一</span><span><button class="abtn" onclick="showToast('已推播','ok')">推播</button></span></div>
+        <div class="crm-row"><span style="font-weight:700;color:var(--barn)">大洋餐飲</span><span>8 筆</span><span style="color:var(--barn);font-weight:700">$72,800</span><span style="font-size:.72rem;color:var(--gray)">週二、五</span><span><button class="abtn" onclick="showToast('已推播','ok')">推播</button></span></div>
+        <div class="crm-row"><span style="font-weight:700;color:var(--barn)">晶華美食</span><span>4 筆</span><span style="color:var(--barn);font-weight:700">$41,000</span><span style="font-size:.72rem;color:var(--gray)">雙週</span><span><button class="abtn" onclick="showToast('已推播','ok')">推播</button></span></div>
+      </div>
+    </div>
+
+    <!-- 應收帳款 -->
+    <div class="apanel" id="apanel-ar">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem;flex-wrap:wrap;gap:.55rem">
+        <h3 style="font-family:'Noto Serif TC',serif;color:var(--barn);font-size:1.02rem">應收帳款</h3>
+        <span style="font-size:.98rem;font-weight:700;color:var(--red)">未收款：$87,600</span>
+      </div>
+      <div style="background:#fff;border:1px solid var(--gray2);border-radius:13px;overflow:auto">
+        <div class="ar-row hdr"><span>客戶</span><span>未收金額</span><span>交貨日</span><span>操作</span></div>
+        <div class="ar-row"><span style="font-weight:700;color:var(--barn)">國賓飯店</span><span style="color:var(--red);font-weight:700">$28,400</span><span style="font-size:.74rem;color:var(--gray)">3/10</span><span><button class="abtn" onclick="markPaid(this,'國賓飯店')">標記收款</button></span></div>
+        <div class="ar-row"><span style="font-weight:700;color:var(--barn)">晶華美食</span><span style="color:var(--red);font-weight:700">$21,600</span><span style="font-size:.74rem;color:var(--gray)">3/08</span><span><button class="abtn" onclick="markPaid(this,'晶華美食')">標記收款</button></span></div>
+        <div class="ar-row"><span style="font-weight:700;color:var(--barn)">大洋餐飲</span><span style="color:var(--red);font-weight:700">$19,800</span><span style="font-size:.74rem;color:var(--gray)">3/05</span><span><button class="abtn" onclick="markPaid(this,'大洋餐飲')">標記收款</button></span></div>
+        <div class="ar-row"><span style="font-weight:700;color:var(--barn)">松山高中</span><span style="color:var(--red);font-weight:700">$17,800</span><span style="font-size:.74rem;color:var(--red)">⚠ 逾期</span><span><button class="abtn danger" onclick="markPaid(this,'松山高中')">催收</button></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     PAGE: LINE BOT
+═══════════════════════════ -->
+<div class="page" id="page-line">
+  <div class="container line-page-inner">
+    <!-- 標題 -->
+    <div class="line-intro">
+      <div class="sec-eye">LINE 機器人示範</div>
+      <h2 class="sec-title">AI 語音倉儲助理</h2>
+      <div class="sec-line" style="margin:0 auto"></div>
+      <p style="font-size:.84rem;color:var(--text2);max-width:500px;margin:.4rem auto 0">
+        蔡先生的智慧倉儲管家，按住麥克風說話，放開後 AI 自動辨識並執行<br>
+        <span style="font-size:.76rem;color:var(--sage)">語音進貨・庫存查詢・市場行情・每日早報</span>
+      </p>
+    </div>
+
+    <!-- 左右雙欄：左邊說明 / 右邊手機 -->
+    <div class="line-2col">
+
+      <!-- 左欄：說明卡片群 -->
+      <div class="line-info-col">
+
+        <!-- 外部數據連動 -->
+        <div class="line-info-card">
+          <div class="lic-title">🌐 外部數據連動架構</div>
+          <div class="lic-rows">
+            <div class="lic-row"><span class="lic-ic">📊</span><div><strong>農業部批發價格</strong><div class="lic-sub">每日自動抓取全台批發行情</div></div></div>
+            <div class="lic-row"><span class="lic-ic">🦠</span><div><strong>疾管署 CDC 禽流感公告</strong><div class="lic-sub">監控疫情・預警進口風險</div></div></div>
+            <div class="lic-row"><span class="lic-ic">🚢</span><div><strong>海關報關代碼</strong><div class="lic-sub">禁運品項即時預警</div></div></div>
+
+          </div>
+        </div>
+
+        <!-- 每日早報說明 -->
+        <div class="line-info-card" style="background:linear-gradient(135deg,rgba(249,168,37,.08),rgba(253,246,227,.9))">
+          <div class="lic-title">☀️ 每日早上 8:00 自動日報</div>
+          <div class="lic-rows">
+            <div class="lic-row"><span class="lic-ic">📈</span><div><strong>市場行情摘要</strong><div class="lic-sub">雞腿、白蝦、豬腳當日批發價</div></div></div>
+            <div class="lic-row"><span class="lic-ic">📦</span><div><strong>庫存警示</strong><div class="lic-sub">自動標記低庫存品項需補貨</div></div></div>
+            <div class="lic-row"><span class="lic-ic">💡</span><div><strong>AI 採購建議</strong><div class="lic-sub">根據趨勢預測本週備貨量</div></div></div>
+            <div class="lic-row"><span class="lic-ic">💳</span><div><strong>應收帳款提醒</strong><div class="lic-sub">逾期客戶自動標記催收</div></div></div>
+          </div>
+        </div>
+
+        <!-- 互動指令速查 -->
+        <div class="line-info-card">
+          <div class="lic-title">💬 常用語音指令</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.42rem;margin-top:.6rem">
+            <span class="cmd-chip">查庫存</span>
+            <span class="cmd-chip">今日業績</span>
+            <span class="cmd-chip">市場行情</span>
+            <span class="cmd-chip">補貨建議</span>
+            <span class="cmd-chip">催收帳款</span>
+            <span class="cmd-chip">月報表</span>
+            <span class="cmd-chip">早晨日報</span>
+            <span class="cmd-chip">確認取貨</span>
+          </div>
+        </div>
+
+      </div><!-- /左欄 -->
+
+      <!-- 右欄：手機模擬器 -->
+      <div class="line-wrap">
+      <div class="lphone">
+        <div class="l-status"><span>9:41</span><span>📶🔋</span></div>
+        <div class="l-hdr">
+          <div class="l-av">🐔</div>
+          <div><div class="l-cn">發海冷食 AI 助理</div><div class="l-cs">智慧倉儲管理機器人</div></div>
+        </div>
+        <div class="l-msgs" id="line-msgs">
+          <div class="lmsg bot">
+            <div class="l-av-sm">🐔</div>
+            <div>
+              <div class="lbubble">蔡先生您好！😊 我是發海冷食的小助理 🐔<br><br>您叫我什麼都行，隨時都在！<br><br>我可以幫您：<br>📦 查庫存、補貨提醒<br>🎤 語音進貨、拍照入庫<br>💰 業績查詢、財務報表<br>🌐 市場行情、禽流感監控<br>☀️ 每天早上 8 點自動日報<br><br>有什麼事？直接說就好！😄</div>
+              <div class="ltime">09:41</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="l-richmenu">
+          <button class="rmb" onclick="lineAct('voice_in')"><span class="rmb-ic">🎤</span>語音進貨</button>
+          <button class="rmb" onclick="lineAct('photo_ocr')"><span class="rmb-ic">📷</span>拍照入庫</button>
+          <button class="rmb" onclick="lineAct('query_stock')"><span class="rmb-ic">📦</span>查庫存</button>
+          <button class="rmb" onclick="lineAct('query_rev')"><span class="rmb-ic">💰</span>今日業績</button>
+          <button class="rmb" onclick="lineAct('ext_data')"><span class="rmb-ic">🌐</span>市場數據</button>
+          <button class="rmb" onclick="lineAct('report')"><span class="rmb-ic">📊</span>月報表</button>
+          <button class="rmb" onclick="lineAct('morning')" style="background:linear-gradient(135deg,rgba(249,168,37,.15),rgba(232,184,75,.1));border:1px solid rgba(232,184,75,.3)"><span class="rmb-ic">☀️</span>早晨日報</button>
+          <button class="rmb" onclick="lineAct('confirm_del')"><span class="rmb-ic">🚚</span>確認交貨</button>
+          <button class="rmb" onclick="addLMsg('bot',getPersona(PERSONA_IDLE))"><span class="rmb-ic">💬</span>呼叫助理</button>
+        </div>
+        <div class="l-inputbar">
+          <!-- 按住說話按鈕 -->
+          <button class="l-vbtn" id="line-mic"
+            onmousedown="startLineMic()" onmouseup="endLineMic()" onmouseleave="endLineMic()"
+            ontouchstart="startLineMic()" ontouchend="endLineMic()">🎤</button>
+          <input type="text" class="l-input" id="l-input" placeholder="按住🎤說話，或輸入文字..." onkeydown="if(event.key==='Enter')lineSend()">
+          <button class="l-send" onclick="lineSend()">➤</button>
+        </div>
+      </div>
+      </div><!-- /右欄 line-wrap -->
+    </div><!-- /line-2col -->
+  </div>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+<div class="overlay" id="modal-confirm-order">
+  <div class="modal">
+    <button class="mcl" onclick="closeModal('modal-confirm-order')">✕</button>
+    <h3>確認訂單</h3>
+    <div id="order-confirm-items"></div>
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:.98rem;color:var(--barn);margin:1rem 0;padding-top:.75rem;border-top:1px solid var(--gray2)">
+      <span>合計</span><span id="modal-total">$0</span>
+    </div>
+    <div class="fgroup"><label>備註</label><textarea placeholder="配送需求、特別說明..." rows="2" style="resize:none"></textarea></div>
+    <button class="btn btn-barn btn-block btn-lg" onclick="placeOrder()">送出訂單</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal-addprod">
+  <div class="modal">
+    <button class="mcl" onclick="closeModal('modal-addprod')">✕</button>
+    <h3>新增庫存品項</h3>
+    <div class="fgroup"><label>品名</label><input type="text" placeholder="例：去骨帶皮雞腿"></div>
+    <div class="fgroup"><label>供應商</label><input type="text" placeholder="例：紅龍冷凍貨品公司"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.9rem">
+      <div class="fgroup"><label>數量（箱）</label><input type="number" placeholder="0"></div>
+      <div class="fgroup"><label>單箱重量(kg)</label><input type="number" placeholder="10" oninput="document.getElementById('catty-f').value=(this.value*1.6653).toFixed(1)"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.9rem">
+      <div class="fgroup"><label>台斤（自動換算）</label><input id="catty-f" readonly style="background:#f5f5f5;cursor:not-allowed"></div>
+      <div class="fgroup"><label>低庫存警戒值</label><input type="number" placeholder="10"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.9rem">
+      <div class="fgroup"><label>成本價/箱</label><input type="number" placeholder="0"></div>
+      <div class="fgroup"><label>售價/箱</label><input type="number" placeholder="0"></div>
+    </div>
+    <button class="btn btn-barn btn-block" onclick="closeModal('modal-addprod');showToast('品項已新增入庫','ok')">確認新增</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal-addlisting">
+  <div class="modal" style="max-width:500px">
+    <button class="mcl" onclick="closeModal('modal-addlisting')">✕</button>
+    <h3 id="listing-modal-title">＋ 新增上架品項</h3>
+    <!-- 照片上傳區 -->
+    <div class="fgroup">
+      <label>商品照片</label>
+      <div id="photo-drop-zone" onclick="document.getElementById('listing-photo-input').click()"
+        style="border:2px dashed var(--gray2);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;transition:all .22s;position:relative;min-height:110px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem;background:var(--gray3)"
+        ondragover="event.preventDefault();this.style.borderColor='var(--straw)'"
+        ondragleave="this.style.borderColor='var(--gray2)'"
+        ondrop="handlePhotoDrop(event)">
+        <img id="photo-preview" src="" alt="" style="display:none;max-height:90px;border-radius:8px;object-fit:cover;max-width:100%">
+        <div id="photo-placeholder">
+          <div style="font-size:2rem">📷</div>
+          <div style="font-size:.82rem;color:var(--gray)">點擊或拖曳上傳照片</div>
+          <div style="font-size:.7rem;color:var(--gray);margin-top:.2rem">支援 JPG、PNG、WEBP，最大 5MB</div>
+        </div>
+        <button id="photo-remove-btn" onclick="removePhoto(event)" style="display:none;position:absolute;top:6px;right:6px;background:var(--red);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.75rem;cursor:pointer;line-height:1">✕</button>
+      </div>
+      <input type="file" id="listing-photo-input" accept="image/*" style="display:none" onchange="handlePhotoSelect(this)">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.9rem">
+      <div class="fgroup" style="grid-column:1/-1"><label>品名 *</label><input type="text" id="l-name" placeholder="例：去骨帶皮雞腿"></div>
+      <div class="fgroup"><label>供應商</label><input type="text" id="l-sup" placeholder="例：紅龍冷凍"></div>
+      <div class="fgroup"><label>產地</label><input type="text" id="l-origin" placeholder="例：美國、台灣"></div>
+      <div class="fgroup"><label>售價 / 箱</label><input type="number" id="l-price" placeholder="0" oninput="calcMargin()"></div>
+      <div class="fgroup"><label>成本 / 箱</label><input type="number" id="l-cost" placeholder="0" oninput="calcMargin()"></div>
+      <div class="fgroup"><label>單箱重量 (kg)</label><input type="number" id="l-kg" placeholder="10"></div>
+      <div class="fgroup"><label>最低起訂量 (箱)</label><input type="number" id="l-moq" placeholder="1"></div>
+    </div>
+    <div id="margin-hint" style="display:none;background:rgba(245,234,208,.7);border:1px solid rgba(232,184,75,.3);border-radius:9px;padding:.55rem .85rem;font-size:.76rem;color:var(--barn);margin-bottom:.9rem"></div>
+    <div class="fgroup"><label>商品介紹</label><textarea id="l-desc" placeholder="產地來源、冷凍方式、適合料理方式、保存條件..." rows="3" style="resize:none"></textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.9rem">
+      <div class="fgroup"><label>料理建議（逗號分隔）</label><input type="text" id="l-recipes" placeholder="香煎,烤箱,氣炸"></div>
+      <div class="fgroup"><label>商品標籤</label>
+        <select id="l-tag"><option value="hot">🔥 熱銷</option><option value="ok">✅ 現貨</option><option value="new">🆕 新品</option><option value="sale">💰 特惠</option></select>
+      </div>
+    </div>
+    <div class="fgroup"><label>上架狀態</label>
+      <select id="l-status"><option value="live">✅ 立即上架</option><option value="draft">📝 儲存草稿</option><option value="schedule">⏰ 預約上架</option></select>
+    </div>
+    <div id="l-schedule-row" style="display:none" class="fgroup"><label>預約上架時間</label><input type="datetime-local" id="l-schedule-time"></div>
+    <div style="display:flex;gap:.65rem">
+      <button class="btn btn-outline btn-sm" style="flex:1" onclick="saveDraft()">💾 儲存草稿</button>
+      <button class="btn btn-barn" style="flex:2;border-radius:12px" onclick="submitListing()">✅ 確認上架</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+  <div class="footer-logo">
+    <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="17" rx="8.5" ry="7" fill="rgba(245,214,128,0.6)"/><circle cx="14" cy="10" r="5.5" fill="rgba(245,214,128,0.6)"/><path d="M11 8.5 Q9 5 7 6 Q8 8 10 8.5" fill="#f9a825"/></svg>
+    發海冷凍食品貿易公司
+  </div>
+  <ul class="footer-links">
+    <li><a href="#">關於蔡先生</a></li>
+    <li><a href="#">商品目錄</a></li>
+    <li><a href="#">聯絡我們</a></li>
+    <li><a href="#">隱私政策</a></li>
+  </ul>
+  <p>© 2024 發海冷凍食品貿易有限公司 · LINE: @fahai_frozen · 蔡先生：0912-XXX-XXX</p>
+</footer>
+
+<!-- ═══ 手機底部導覽列 ═══ -->
+<div class="bottom-tabs" id="bottom-tabs">
+  <div class="btabs-row">
+    <button class="btab active" id="bt-home" onclick="showPage('home');updateBtabs('home')">
+      <span class="btab-ic">🏠</span><span>首頁</span>
+    </button>
+    <button class="btab" id="bt-order" onclick="showPage('order');updateBtabs('order')" style="display:none">
+      <span class="btab-ic">🛒</span><span>訂貨</span>
+      <span class="btab-dot" id="bt-cart-dot"></span>
+    </button>
+    <button class="btab" id="bt-line" onclick="showPage('line');updateBtabs('line')">
+      <span class="btab-ic">💬</span><span>LINE</span>
+      <span class="btab-dot" id="bt-line-dot"></span>
+    </button>
+    <button class="btab" id="bt-admin" onclick="showPage('admin');updateBtabs('admin')" style="display:none">
+      <span class="btab-ic">⚙️</span><span>後台</span>
+    </button>
+    <button class="btab" id="bt-login" onclick="showPage('login');updateBtabs('login')">
+      <span class="btab-ic">👤</span><span id="bt-login-lbl">登入</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════
+   DATA
+══════════════════════════════ */
+/* ══════════════════════════════════════════
+   SUPABASE 初始化
+══════════════════════════════════════════ */
+const SUPA_URL = 'https://esbozhqkkqesqqfuiapu.supabase.co';
+const SUPA_KEY = 'sb_publishable_-87z6sSzl7rtSANfvLHHkw_64zAmkI4';
+const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+
+/* ══ 表情符號對照（DB 沒存 emoji，這裡補） ══ */
+const EMOJI_MAP = {
+  'P001':'🍗','P002':'🦐','P003':'🥩',
+  'P004':'🍖','P005':'🧇','P006':'📦'
+};
+const TAG_MAP = {
+  hot:{label:'熱銷',tc:'hot'},
+  ok:{label:'現貨',tc:'ok'},
+  new:{label:'新品',tc:'ok'},
+  sale:{label:'特惠',tc:'hot'},
+};
+
+/* ══ 食譜（本地維護，不佔 DB） ══ */
+const RECIPES = {
+  P001:[{n:'香煎雞腿排',s:['雞腿退冰擦乾，撒鹽黑胡椒','皮面朝下中火煎8分鐘','翻面5分鐘加蒜末起鍋']},{n:'蜜汁烤雞',s:['醬油蜂蜜薑末醃2小時','180°C烤25分鐘','刷醬再烤5分鐘']},{n:'泰式打拋雞',s:['切丁大火快炒','加魚露蠔油九層塔','搭荷包蛋白飯']}],
+  P002:[{n:'蒜泥蒸蝦',s:['蝦背剪開去腸泥','大火蒸8分鐘','淋蔥油醬油']},{n:'奶油明蝦',s:['熱鍋下奶油','中大火煎至兩面金黃','加白酒鹽調味']},{n:'清炒蝦仁',s:['米酒鹽醃5分鐘','熱鍋大火快炒','蔥薑爆香起鍋']}],
+  P003:[{n:'醬燒豬腳',s:['汆燙去血水','醬油冰糖八角燉60分鐘','大火收汁']},{n:'薑母豬腳',s:['麻油爆香薑片','煎金黃加米酒','小火燉40分鐘']},{n:'烤豬腳',s:['蒜末迷迭香醃6小時','200°C烤40分鐘','配德式酸菜']}],
+  P004:[{n:'宮保雞丁',s:['醬油米酒太白粉醃','花椒乾辣椒爆香','下雞丁炒加醬汁']},{n:'三杯雞丁',s:['麻油薑蒜爆香','大火翻炒至金黃','加醬油膏米酒九層塔']},{n:'咖哩雞丁',s:['洋蔥炒軟加咖哩塊','雞丁翻炒','加椰漿燉15分鐘']}],
+  P005:[{n:'氣炸薯餅',s:['無需退冰直接入氣炸鍋','180°C氣炸10分鐘','翻面炸3分鐘']},{n:'平底鍋煎',s:['中火熱鍋加少量油','直接入鍋','每面煎4-5分鐘']},{n:'搭配應用',s:['早餐搭炒蛋','下午茶搭番茄醬','夜市小吃創意版']}],
+  P006:[{n:'快速上桌',s:['沸水煮袋3分鐘','或微波爐2分鐘','搭配白飯麵條']},{n:'加料升級',s:['加豆腐蔬菜同煮','起鍋前加九層塔','更有家常風味']},{n:'便當應用',s:['直接分裝備用','省時省力效率高','搭配各式副食']}],
+};
+
+/* ══ 全域資料（從 DB 讀取後存這） ══ */
+let PRODUCTS = [];
+let CLIENTS  = [
+  {logo:'🏫',name:'松山高中',type:'公立教育機構',quote:'每週固定供應，品質穩定可靠，蔡先生服務親切有誠信，十年合作從未出差錯！'},
+  {logo:'🏨',name:'國賓飯店',type:'五星級國際飯店',quote:'食材新鮮、冷鏈完整，完全符合飯店食品安全標準，長期信賴的優質供應商。'},
+  {logo:'🍽️',name:'大洋餐飲',type:'連鎖餐廳集團',quote:'價格合理、量大優惠，緊急補貨也能快速配合，是我們最信任的合作夥伴。'},
+  {logo:'🏪',name:'晶華美食廣場',type:'複合式餐飲品牌',quote:'多品項一次到位，進口品質優異，蔡先生做人誠信，非常推薦！'},
+];
+
+/* ══ DB 讀取：商品 ══ */
+async function loadProducts(){
+  showDbStatus('loading');
+  const {data, error} = await sb.from('products').select('*').eq('is_listed', true).order('id');
+  if(error){
+    console.error('DB Error:', error);
+    showDbStatus('error');
+    // 連線失敗時使用備用靜態資料
+    PRODUCTS = FALLBACK_PRODUCTS;
+  } else {
+    PRODUCTS = data.map(p=>({
+      id:    p.id,
+      e:     EMOJI_MAP[p.id] || '📦',
+      name:  p.name,
+      sup:   p.supplier || '',
+      qty:   p.qty,
+      kg:    parseFloat(p.kg_per_box) || 10,
+      price: p.price,
+      cost:  p.cost,
+      tag:   (TAG_MAP[p.tag]||TAG_MAP.ok).label,
+      tc:    (TAG_MAP[p.tag]||TAG_MAP.ok).tc,
+      alert: p.alert_qty,
+      img:   p.image_url || null,
+      r:     RECIPES[p.id] || [],
+    }));
+    showDbStatus('ok');
+  }
+  // 全站同步：首頁商品卡、庫存表、上架管理、庫存格
+  renderProducts();
+  renderInvTable();
+  renderListingGrid();
+  renderStockGrid();
+  // 同步低庫存警示
+  renderStockAlerts();
+}
+
+function renderStockAlerts(){
+  const alerts = PRODUCTS.filter(p => p.qty <= (p.alert||10));
+  const box = document.getElementById('alert-box-content');
+  if(!box) return;
+  if(alerts.length === 0){
+    box.innerHTML = '<div style="color:var(--green);font-size:.8rem">✅ 目前所有品項庫存正常</div>';
+    return;
+  }
+  box.innerHTML = alerts.map(p=>{
+    const cls = p.qty<=5 ? 'si-low' : 'si-warn';
+    const clr = p.qty<=5 ? 'var(--red)' : 'var(--wood2)';
+    return `<div class="alert-r">
+      <span class="si-dot ${cls}"></span>
+      <span style="flex:1">${p.name}</span>
+      <span style="color:${clr};font-weight:700;font-size:.76rem">剩 ${p.qty} 箱（警戒 ${p.alert||10}）</span>
+    </div>`;
+  }).join('');
+}
+
+/* ══ DB 寫入：送出訂單 ══ */
+async function saveOrderToDB(orderItems, total, note=''){
+  const orderNo = 'ORD-' + Date.now();
+  // 1. 建訂單主表
+  const {data:order, error:e1} = await sb.from('orders').insert({
+    order_no:     orderNo,
+    client_name:  document.getElementById('role-badge').textContent,
+    total_amount: total,
+    status:       'pending',
+    ship_type:    'delivery',
+    note:         note,
+  }).select().single();
+  if(e1){console.error('order insert error:', e1);return null;}
+
+  // 2. 建訂單明細
+  const items = orderItems.map(c=>({
+    order_id:     order.id,
+    product_id:   c.id,
+    product_name: c.name,
+    qty:          c.qty,
+    unit_price:   c.price,
+  }));
+  const {error:e2} = await sb.from('order_items').insert(items);
+  if(e2){console.error('order_items insert error:', e2);}
+
+  // 3. 建應收帳款
+  const due = new Date(); due.setDate(due.getDate()+30);
+  await sb.from('receivables').insert({
+    order_id:    order.id,
+    client_name: document.getElementById('role-badge').textContent,
+    amount:      total,
+    due_date:    due.toISOString().split('T')[0],
+    status:      'unpaid',
+  });
+
+  // 4. 扣庫存
+  for(const c of orderItems){
+    const prod = PRODUCTS.find(p=>p.id===c.id);
+    if(prod){
+      await sb.from('products').update({qty: prod.qty - c.qty, updated_at: new Date()}).eq('id', c.id);
+      await sb.from('stock_logs').insert({
+        product_id: c.id, product_name: c.name,
+        change_qty: -c.qty, reason: 'outbound', operator: document.getElementById('role-badge').textContent,
+      });
+    }
+  }
+  return orderNo;
+}
+
+/* ══ DB 寫入：確認出貨 ══ */
+async function confirmShipToDB(clientName, items){
+  await sb.from('orders').update({status:'delivered', updated_at:new Date()})
+    .eq('client_name', clientName).eq('status','pending');
+  await sb.from('receivables').update({status:'unpaid'})
+    .eq('client_name', clientName).is('paid_at', null);
+}
+
+/* ══ DB 寫入：標記收款 ══ */
+async function markPaidToDB(clientName){
+  await sb.from('receivables')
+    .update({status:'paid', paid_at: new Date().toISOString()})
+    .eq('client_name', clientName).eq('status','unpaid');
+}
+
+/* ══ DB 讀取：庫存警示 ══ */
+async function loadStockAlerts(){
+  const {data} = await sb.from('products')
+    .select('name, qty, alert_qty')
+    .lt('qty', sb.raw('alert_qty'))  // qty < alert_qty
+    .eq('is_listed', true);
+  return data || [];
+}
+
+/* ══ DB 狀態指示燈 ══ */
+function showDbStatus(s){
+  let el = document.getElementById('db-status');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'db-status';
+    el.style.cssText='position:fixed;bottom:80px;right:16px;z-index:9000;font-size:.72rem;padding:.32rem .72rem;border-radius:20px;font-weight:600;transition:all .3s;pointer-events:none;';
+    document.body.appendChild(el);
+  }
+  if(s==='loading'){el.style.background='rgba(232,184,75,.9)';el.style.color='#3d2b1f';el.textContent='⏳ 連線資料庫…';}
+  else if(s==='ok'){el.style.background='rgba(39,112,63,.9)';el.style.color='#fff';el.textContent='✅ 資料庫已連線';setTimeout(()=>el.style.opacity='0',3000);}
+  else{el.style.background='rgba(192,57,43,.9)';el.style.color='#fff';el.textContent='⚠ 離線模式（使用備用資料）';}
+}
+
+/* ══ 備用靜態資料（DB 連不上時用） ══ */
+const FALLBACK_PRODUCTS=[
+  {id:'P001',e:'🍗',name:'去骨帶皮雞腿',sup:'紅龍冷凍貨品公司',qty:8,kg:10,price:1680,cost:1200,tag:'低庫存',tc:'hot',r:RECIPES.P001||[]},
+  {id:'P002',e:'🦐',name:'白蝦 L 號',sup:'越南海洋食品',qty:5,kg:5,price:1450,cost:980,tag:'低庫存',tc:'hot',r:RECIPES.P002||[]},
+  {id:'P003',e:'🥩',name:'豬腳中段',sup:'台灣優質豬場',qty:28,kg:8,price:980,cost:680,tag:'有貨',tc:'ok',r:RECIPES.P003||[]},
+  {id:'P004',e:'🍖',name:'雞丁（切丁）',sup:'宏龍食品',qty:42,kg:10,price:920,cost:640,tag:'熱銷',tc:'hot',r:RECIPES.P004||[]},
+  {id:'P005',e:'🧇',name:'麥當勞薯餅',sup:'麥當勞指定供應商',qty:55,kg:8,price:680,cost:460,tag:'現貨',tc:'ok',r:RECIPES.P005||[]},
+  {id:'P006',e:'📦',name:'調理包（多種）',sup:'宏龍食品',qty:30,kg:2,price:420,cost:280,tag:'現貨',tc:'ok',r:RECIPES.P006||[]},
+];
+
+let role='visitor', cart=[], deferredPrompt=null;
+const micHeld={hero:false,order:false,admin:false};
+let vsIdx=0;
+const voiceScripts=[
+  {text:'我要五箱去骨雞腿',cands:[{id:'P001',c:'98%'},{id:'P004',c:'46%'},{id:'P003',c:'28%'}]},
+  {text:'給我十箱薯餅',cands:[{id:'P005',c:'99%'},{id:'P006',c:'24%'},{id:'P001',c:'10%'}]},
+];
+
+/* ── PWA ── */
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;setTimeout(()=>document.getElementById('pwa-banner').classList.add('show'),2500);});
+function installPWA(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}else showToast('請在瀏覽器選單選「加入主螢幕」','ok');document.getElementById('pwa-banner').classList.remove('show');}
+
+/* ── NAV ── */
+function showPage(p){
+  if(p==='admin'&&role!=='admin'){showToast('請以蔡先生身份登入','err');showPage('login');return;}
+  if(p==='order'&&role==='visitor'){showToast('請先登入方可訂貨','warn');showPage('login');return;}
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const nb=document.getElementById('nb-'+p);if(nb)nb.classList.add('active');
+  window.scrollTo(0,0);closeMenu();
+}
+function toggleMenu(){
+  const hb=document.getElementById('hamburger');
+  const mn=document.getElementById('mobile-nav');
+  hb.classList.toggle('open');mn.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+/* ── AUTH ── */
+function switchLTab(t){
+  document.querySelectorAll('.ltab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.fpanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ltab')[t==='in'?0:1].classList.add('active');
+  document.getElementById('fpanel-'+t).classList.add('active');
+}
+/* ══════════════════════════════════════
+   真實 EMAIL 登入（Supabase Auth）
+══════════════════════════════════════ */
+
+// 蔡先生的管理員 email（與 Supabase 帳號一致）
+const ADMIN_EMAIL = 'tsai@fahai.tw';
+
+async function doEmailLogin(){
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errBox   = document.getElementById('login-error');
+  const btn      = document.getElementById('login-btn');
+  errBox.style.display = 'none';
+  if(!email || !password){ showErr(errBox,'請填寫信箱與密碼'); return; }
+  btn.textContent = '登入中…'; btn.disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  btn.textContent = '登入'; btn.disabled = false;
+  if(error){
+    showErr(errBox, error.message.includes('Invalid') ? '信箱或密碼錯誤，請重試' : error.message);
+    return;
+  }
+  // 根據 email 判斷角色
+  const isAdmin = data.user.email === ADMIN_EMAIL;
+  applyRole(isAdmin ? 'admin' : 'client', data.user.email);
+}
+
+async function doEmailRegister(){
+  const name     = document.getElementById('reg-name').value.trim();
+  const email    = document.getElementById('reg-email').value.trim();
+  const phone    = document.getElementById('reg-phone').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const category = document.getElementById('reg-category').value;
+  const errBox   = document.getElementById('reg-error');
+  const btn      = document.getElementById('reg-btn');
+  errBox.style.display = 'none';
+  if(!name||!email||!password){ showErr(errBox,'請填寫必填欄位（*）'); return; }
+  if(password.length < 8){ showErr(errBox,'密碼至少需要 8 位'); return; }
+  btn.textContent = '送出中…'; btn.disabled = true;
+  // 1. 建立 Supabase Auth 帳號
+  const { data, error } = await sb.auth.signUp({ email, password,
+    options:{ data:{ name, phone, category } }
+  });
+  btn.textContent = '送出申請'; btn.disabled = false;
+  if(error){ showErr(errBox, error.message); return; }
+  // 2. 同步寫入 clients 資料表
+  await sb.from('clients').insert({ name, email, phone, role:'client' });
+  showToast('✅ 申請成功！請至信箱收取驗證信，蔡先生審核後即可登入','ok');
+  switchLTab('in');
+}
+
+async function showForgotPw(){
+  const email = prompt('請輸入您的信箱，系統將寄送重設密碼連結：');
+  if(!email) return;
+  const { error } = await sb.auth.resetPasswordForEmail(email);
+  if(error){ showToast('寄送失敗：'+error.message,'err'); }
+  else { showToast('✅ 重設密碼信已寄出，請至信箱查收','ok'); }
+}
+
+function showErr(el, msg){ el.textContent = msg; el.style.display = 'block'; }
+
+// 頁面載入時檢查是否已登入（處理 email 驗證後自動登入）
+async function checkExistingSession(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if(session){
+    const isAdmin = session.user.email === ADMIN_EMAIL;
+    applyRole(isAdmin ? 'admin' : 'client', session.user.email);
+  }
+}
+
+// 監聽登入狀態變化（如：別的分頁登出時同步）
+sb.auth.onAuthStateChange((event, session) => {
+  if(event === 'SIGNED_OUT'){ logout(); }
+});
+
+// 覆寫 logout，改用 Supabase 登出
+const _originalLogout = logout;
+async function logout(){
+  await sb.auth.signOut();
+  role = 'visitor';
+  document.body.setAttribute('data-role','visitor');
+  document.getElementById('role-badge').className='role-chip rc-v';
+  document.getElementById('role-badge').textContent='遊客';
+  document.getElementById('btn-login').style.display='';
+  document.getElementById('btn-logout').style.display='none';
+  document.getElementById('mb-login').style.display='';
+  document.getElementById('mb-logout').style.display='none';
+  document.getElementById('cart-btn').style.display='none';
+  ['nb-admin','mb-admin','nb-order','mb-order'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('mic-login-note').style.display='';
+  document.querySelectorAll('.add-cart-btn').forEach(b=>b.classList.remove('show'));
+  cart=[];updateCartUI();showToast('已登出','ok');
+  syncBottomTabs();showPage('home');updateBtabs('home');
+}
+
+function applyRole(r,name){
+  role=r;
+  document.body.setAttribute('data-role', r); // CSS 角色控制
+  window._loginGrace=true;
+  setTimeout(()=>window._loginGrace=false, 500);
+  const badge=document.getElementById('role-badge');
+  document.getElementById('btn-login').style.display='none';
+  document.getElementById('btn-logout').style.display='';
+  document.getElementById('mb-login').style.display='none';
+  document.getElementById('mb-logout').style.display='';
+  if(r==='admin'){
+    badge.className='role-chip rc-a';badge.textContent='蔡先生';
+    ['nb-admin','mb-admin'].forEach(id=>document.getElementById(id).style.display='');
+    document.getElementById('nb-order').style.display='none';
+    document.getElementById('cart-btn').style.display='none';
+    document.getElementById('admin-date-lbl').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+    showToast('✅ 歡迎蔡先生！','ok');
+    syncBottomTabs();
+    // 設定歡迎頁日期
+    const wdate = document.getElementById('admin-welcome-date');
+    if(wdate) wdate.textContent = new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+    showPage('home'); updateBtabs('home'); // 先回首頁看歡迎卡
+    setTimeout(()=>{ showPage('admin'); updateBtabs('admin'); }, 1200);
+  }else{
+    badge.className='role-chip rc-c';badge.textContent=name||'訂貨方';
+    ['nb-order','mb-order'].forEach(id=>document.getElementById(id).style.display='');
+    document.getElementById('nb-admin').style.display='none';
+    document.getElementById('cart-btn').style.display='';
+    document.getElementById('mic-login-note').style.display='none';
+    document.querySelectorAll('.add-cart-btn').forEach(b=>b.classList.add('show'));
+    renderStockGrid();
+    showToast('✅ 登入成功！歡迎回來 😊','ok');
+    syncBottomTabs();
+    showPage('home');updateBtabs('home');
+  }
+}
+function logout(){
+  role='visitor';
+  document.body.setAttribute('data-role','visitor');
+  const badge=document.getElementById('role-badge');
+  badge.className='role-chip rc-v';badge.textContent='遊客';
+  document.getElementById('btn-login').style.display='';
+  document.getElementById('btn-logout').style.display='none';
+  document.getElementById('mb-login').style.display='';
+  document.getElementById('mb-logout').style.display='none';
+  document.getElementById('cart-btn').style.display='none';
+  ['nb-admin','mb-admin','nb-order','mb-order'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('mic-login-note').style.display='';
+  document.querySelectorAll('.add-cart-btn').forEach(b=>b.classList.remove('show'));
+  cart=[];updateCartUI();showToast('已登出','ok');
+  syncBottomTabs();showPage('home');updateBtabs('home');
+}
+
+/* ══════════════════════════════
+   按住說話 MIC (微信/LINE 模式)
+══════════════════════════════ */
+function startMic(ctx){
+  if(window._loginGrace) return; // 忽略登入後的誤觸
+  if(role==='visitor'&&(ctx==='hero'||ctx==='order')){
+    showToast('請先登入方可語音叫貨 👆','warn');
+    const lb=document.getElementById('btn-login');
+    lb.style.animation='loginPulse .4s ease 3';
+    setTimeout(()=>lb.style.animation='',1400);
+    return;
+  }
+  micHeld[ctx]=true;
+  // 按鈕視覺
+  const btn=getBtn(ctx);if(btn)btn.classList.add('pressing');
+  // 聲波
+  const wv=document.getElementById(ctx+'-wave');if(wv)wv.classList.add('show');
+  // 狀態文字 (hero only)
+  const st=document.getElementById('hero-status');
+  if(st&&ctx==='hero'){st.textContent='🔴 錄音中… 放開傳送';st.className='mic-status show rec';}
+  showToast('🎤 錄音中，放開送出','ok');
+}
+function endMic(ctx){
+  if(!micHeld[ctx])return;
+  micHeld[ctx]=false;
+  const btn=getBtn(ctx);if(btn)btn.classList.remove('pressing');
+  const wv=document.getElementById(ctx+'-wave');if(wv)wv.classList.remove('show');
+  const st=document.getElementById('hero-status');
+  if(st&&ctx==='hero'){st.textContent='🤖 AI 辨識中…';st.className='mic-status show';}
+  setTimeout(()=>{
+    if(st&&ctx==='hero'){st.textContent='';st.className='mic-status';}
+    ctx==='admin'?showAdminAIResult():showVoiceResult(ctx);
+  },1100);
+}
+function getBtn(ctx){return document.getElementById(ctx==='hero'?'hero-mic':ctx==='order'?'order-mic':'admin-mic');}
+
+function showVoiceResult(ctx){
+  const s=voiceScripts[vsIdx%voiceScripts.length];vsIdx++;
+  const isHero=ctx==='hero';
+  const el=document.getElementById(isHero?'hero-ai-result':'order-ai-result');
+  el.innerHTML=`
+    <div class="ai-result-lbl">🤖 AI 辨識：「${s.text}」— 您指的是哪個品項？</div>
+    <div class="ai-opts">
+      ${s.cands.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return`
+        <div class="ai-opt" onclick="selectOpt(this,'${c.id}',5,'${ctx}')">
+          <div class="ai-opt-name">${p.e} ${p.name}</div>
+          <div class="ai-opt-conf">符合度 ${c.c}</div>
+        </div>`;}).join('')}
+    </div>`;
+  el.classList.add('show');
+}
+function selectOpt(el,pid,qty,ctx){
+  el.classList.add('sel');
+  setTimeout(()=>{
+    for(let i=0;i<qty;i++)addCartSilent(pid);
+    el.closest('.ai-result-box').classList.remove('show');
+    updateCartUI();
+    const p=PRODUCTS.find(x=>x.id===pid);
+    showToast(`✅ 已加入 ${qty} 箱「${p.name}」至購物車`,'ok');
+    if(ctx==='hero')setTimeout(()=>showPage('order'),900);
+  },500);
+}
+function showAdminAIResult(){
+  const el=document.getElementById('admin-ai-result');
+  el.innerHTML=`
+    <div class="ai-result-lbl">🤖 AI 辨識：「紅龍雞腿一百箱」— 確認品項？</div>
+    <div class="ai-opts">
+      <div class="ai-opt" onclick="selectAdminOpt(this,'去骨帶皮雞腿',100)"><div class="ai-opt-name">🍗 去骨帶皮雞腿</div><div class="ai-opt-conf">符合度 98%</div></div>
+      <div class="ai-opt" onclick="selectAdminOpt(this,'去骨去皮雞腿',100)"><div class="ai-opt-name">🍗 去骨去皮雞腿</div><div class="ai-opt-conf">符合度 72%</div></div>
+      <div class="ai-opt" onclick="selectAdminOpt(this,'帶骨棒棒腿',100)"><div class="ai-opt-name">🍗 帶骨棒棒腿</div><div class="ai-opt-conf">符合度 45%</div></div>
+    </div>`;
+  el.classList.add('show');
+}
+function selectAdminOpt(el,name,qty){
+  el.classList.add('sel');
+  setTimeout(()=>{el.closest('.ai-result-box').classList.remove('show');showToast(`✅ ${name} × ${qty}箱 已確認入庫`,'ok');},500);
+}
+function simulateOCR(){
+  const el=document.getElementById('ocr-result');
+  el.innerHTML=`<div style="text-align:center;padding:.8rem;font-size:.8rem;color:var(--gray)">📸 OCR 辨識中…</div>`;
+  el.classList.add('show');
+  setTimeout(()=>{
+    el.innerHTML=`
+      <div class="ai-result-lbl">📷 OCR 辨識結果</div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:.3rem .85rem;font-size:.78rem;margin-bottom:.75rem">
+        <span style="color:var(--gray)">品名</span><span style="font-weight:600">去骨帶皮雞腿（FROZEN CHICKEN LEG）</span>
+        <span style="color:var(--gray)">數量</span><span>40 箱</span>
+        <span style="color:var(--gray)">單重</span><span>10 kg/箱</span>
+        <span style="color:var(--gray)">效期</span><span>2025/12/31</span>
+        <span style="color:var(--gray)">供應商</span><span>紅龍冷凍貨品公司</span>
+      </div>
+      <button class="btn btn-barn btn-sm btn-block" onclick="showToast('✅ 入庫完成，庫存已更新','ok');this.closest('.ai-result-box').classList.remove('show')">✓ 確認入庫</button>`;
+  },2200);
+}
+
+/* ══ LINE Bot Press-and-Hold ══ */
+let lineHeld=false;
+function startLineMic(){
+  lineHeld=true;
+  document.getElementById('line-mic').classList.add('pressing');
+}
+function endLineMic(){
+  if(!lineHeld)return;lineHeld=false;
+  document.getElementById('line-mic').classList.remove('pressing');
+  addLMsg('user','🎤 [語音] 說話完畢，辨識中…');
+  setTimeout(()=>lineAct('voice_in'),900);
+}
+
+/* ══════════════════════════════
+   RENDER
+══════════════════════════════ */
+function renderClients(){
+  document.getElementById('clients-grid').innerHTML=CLIENTS.map(c=>`
+    <div class="client-card">
+      <div class="c-logo">${c.logo}</div>
+      <div class="c-name">${c.name}</div>
+      <div class="c-type">${c.type}</div>
+      <div class="c-quote">「${c.quote}」</div>
+    </div>`).join('');
+}
+function renderProducts(){
+  document.getElementById('prod-grid').innerHTML=PRODUCTS.map((p,i)=>`
+    <div class="prod-card">
+      <div class="prod-img pi${i}">
+        ${p.e}
+        <span class="prod-tag-badge ${p.tc==='hot'?'ptb-hot':p.tc==='ok'?'ptb-ok':'ptb-im'}">${p.tag}</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-meta">${p.sup} · ${p.kg}kg/箱</div>
+        <div class="prod-price">$${p.price.toLocaleString()} <small>/ 箱</small></div>
+        <div class="prod-desc">${p.r[0].s[0]}…等多種料理方式。</div>
+        <div class="rtabs">
+          ${p.r.map((r,ri)=>`<button class="rtab${ri===0?' active':''}" onclick="switchRTab(this,'rp-${i}-${ri}')">${r.n}</button>`).join('')}
+        </div>
+        ${p.r.map((r,ri)=>`
+          <div class="rpanel${ri===0?' active':''}" id="rp-${i}-${ri}">
+            ${r.s.map((s,si)=>`<div class="rstep"><span class="rsn">${si+1}</span><span>${s}</span></div>`).join('')}
+          </div>`).join('')}
+        <button class="add-cart-btn${role==='client'?' show':''}" onclick="addToCart('${p.id}')">+ 加入購物車</button>
+      </div>
+    </div>`).join('');
+}
+function renderStockGrid(){
+  document.getElementById('stock-grid').innerHTML=PRODUCTS.map(p=>{
+    const pct=Math.min(100,(p.qty/50)*100);
+    const cls=p.qty<=10?'q-low':p.qty<=20?'q-warn':'q-ok';
+    return`<div class="scard" onclick="addToCart('${p.id}')">
+      <span class="sc-emoji">${p.e}</span>
+      <div class="sc-info">
+        <div class="sc-name">${p.name}</div>
+        <div class="qbar-wrap ${cls}"><div class="qbar"><div class="qfill" style="width:${pct}%"></div></div><span style="font-size:.66rem;color:var(--gray)">剩 ${p.qty} 箱</span></div>
+        <div class="sc-price">$${p.price.toLocaleString()} / 箱</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderInvTable(){
+  document.getElementById('inv-tbody').innerHTML=PRODUCTS.map(p=>{
+    const si=p.qty<=10?'si-low':p.qty<=20?'si-warn':'si-ok';
+    const catty=(p.kg*p.qty*1.6653).toFixed(1);
+    return`<tr>
+      <td>${p.id}</td>
+      <td><strong>${p.name}</strong></td>
+      <td style="font-size:.74rem;color:var(--gray)">${p.sup}</td>
+      <td>
+        <span class="si-dot ${si}"></span>
+        <span id="qty-display-${p.id}">${p.qty}</span>箱
+      </td>
+      <td style="font-size:.74rem">${p.kg*p.qty}kg / ${catty}台斤</td>
+      <td class="cost-col" style="color:var(--red)">$${p.cost.toLocaleString()}</td>
+      <td style="color:var(--barn);font-weight:700">$${p.price.toLocaleString()}</td>
+      <td>${p.tc==='hot'?'<span class="badge b-red">低庫存</span>':p.tc==='ok'?'<span class="badge b-green">正常</span>':'<span class="badge b-gold">現貨</span>'}</td>
+      <td style="display:flex;gap:.28rem;flex-wrap:wrap">
+        <button class="abtn" onclick="openQtyModal('${p.id}','${p.name}',${p.qty})">✏️ 調整</button>
+        <button class="abtn danger" onclick="deleteProduct('${p.id}','${p.name}')">🗑 刪除</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+/* ══ 調整庫存 Modal ══ */
+function openQtyModal(pid, name, curQty){
+  const overlay = document.getElementById('modal-qty-adj') || createQtyModal();
+  document.getElementById('qty-adj-name').textContent = name;
+  document.getElementById('qty-adj-input').value = curQty;
+  document.getElementById('qty-adj-input').dataset.pid = pid;
+  document.getElementById('modal-qty-adj').classList.add('open');
+}
+function createQtyModal(){
+  const div = document.createElement('div');
+  div.className = 'overlay';
+  div.id = 'modal-qty-adj';
+  div.innerHTML = `
+    <div class="modal" style="max-width:340px">
+      <button class="mcl" onclick="closeModal('modal-qty-adj')">✕</button>
+      <h3>✏️ 調整庫存數量</h3>
+      <p id="qty-adj-name" style="font-weight:700;color:var(--barn);margin-bottom:1rem"></p>
+      <div class="fgroup">
+        <label>庫存箱數</label>
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <button onclick="document.getElementById('qty-adj-input').value=Math.max(0,+document.getElementById('qty-adj-input').value-1)"
+            style="width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gray2);background:#fff;font-size:1.2rem;cursor:pointer">−</button>
+          <input type="number" id="qty-adj-input" min="0" style="text-align:center;font-size:1.2rem;font-weight:700;width:90px">
+          <button onclick="document.getElementById('qty-adj-input').value=+document.getElementById('qty-adj-input').value+1"
+            style="width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gray2);background:#fff;font-size:1.2rem;cursor:pointer">＋</button>
+        </div>
+      </div>
+      <button class="btn btn-barn btn-block" onclick="saveQtyAdj()">✅ 確認更新</button>
+    </div>`;
+  div.addEventListener('click', e=>{if(e.target===div)div.classList.remove('open');});
+  document.body.appendChild(div);
+  return div;
+}
+async function saveQtyAdj(){
+  const inp = document.getElementById('qty-adj-input');
+  const pid = inp.dataset.pid;
+  const newQty = parseInt(inp.value);
+  if(isNaN(newQty)||newQty<0){showToast('請輸入正確數量','err');return;}
+  closeModal('modal-qty-adj');
+  showToast('⏳ 更新中…','ok');
+  const {error} = await sb.from('products').update({qty:newQty, updated_at:new Date()}).eq('id',pid);
+  if(error){showToast('更新失敗：'+error.message,'err');return;}
+  // 寫入異動記錄
+  const p = PRODUCTS.find(x=>x.id===pid);
+  const diff = newQty - (p?.qty||0);
+  await sb.from('stock_logs').insert({
+    product_id:pid, product_name:p?.name||pid,
+    change_qty:diff, reason:'adjustment', operator:'蔡先生'
+  });
+  showToast('✅ 庫存已更新為 '+newQty+' 箱','ok');
+  await loadProducts();
+}
+
+/* ══ 刪除商品（下架，不實際刪 DB 資料） ══ */
+async function deleteProduct(pid, name){
+  if(!confirm('確定要下架「'+name+'」嗎？
+（商品資料保留，只從網站下架）')) return;
+  showToast('⏳ 處理中…','ok');
+  const {error} = await sb.from('products').update({is_listed:false, updated_at:new Date()}).eq('id',pid);
+  if(error){showToast('操作失敗：'+error.message,'err');return;}
+  showToast('✅ 「'+name+'」已下架','ok');
+  await loadProducts();
+}
+function renderListingGrid(){
+  document.getElementById('listing-grid').innerHTML=PRODUCTS.map(p=>`
+    <div class="listing-card" style="position:relative" id="lc-${p.id}">
+      <div style="width:56px;height:56px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--gray3);display:flex;align-items:center;justify-content:center;font-size:2rem">
+        ${p.img?`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">`:`${p.e}`}
+      </div>
+      <div class="lc-info">
+        <div class="lc-name">${p.name}</div>
+        <div class="lc-meta">${p.sup} &nbsp;·&nbsp; 售價 $${p.price.toLocaleString()}/箱 &nbsp;·&nbsp; 庫存 ${p.qty}箱</div>
+        <div class="lc-meta" style="margin-top:.18rem;color:var(--sage)">毛利率 ${p.cost>0?((p.price-p.cost)/p.price*100).toFixed(0)+'%':'—'} &nbsp;·&nbsp; ${p.kg}kg/箱</div>
+        <div class="lc-actions" style="margin-top:.45rem">
+          <span class="badge ${p.qty>10?'b-green':p.qty>0?'b-orange':'b-red'}">${p.qty>10?'✅ 上架中':p.qty>0?'⚠ 庫存低':'❌ 缺貨'}</span>
+          <button class="abtn" onclick="openEditListing('${p.id}')">✏️ 編輯</button>
+          <button class="abtn danger" onclick="delistProduct('${p.id}','${p.name}')">🗑 下架</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+async function delistProduct(pid,name){
+  if(!confirm('確定要下架「'+name+'」嗎？')) return;
+  const {error}=await sb.from('products').update({is_listed:false,updated_at:new Date()}).eq('id',pid);
+  if(error){showToast('下架失敗','err');return;}
+  showToast('✅ 「'+name+'」已下架','ok');
+  await loadProducts();
+}
+function renderSalesChart(){
+  const el=document.getElementById('sales-chart');
+  const days=['3/1','3/5','3/8','3/10','3/12','3/15','3/18','3/20','3/22','3/25'];
+  const vals=[22,38,30,55,34,48,44,66,50,58];
+  const mx=Math.max(...vals);
+  el.innerHTML=days.map((d,i)=>`
+    <div class="cbar-w">
+      <div class="cbar" data-v="$${vals[i]}k" style="height:${(vals[i]/mx*100).toFixed(0)}px;background:${vals[i]===mx?'linear-gradient(180deg,var(--sun),var(--wood2))':'linear-gradient(180deg,var(--wood2),var(--barn))'}"></div>
+      <span class="cbar-lbl">${d}</span>
+    </div>`).join('');
+}
+function renderHotList(){
+  document.getElementById('hot-list').innerHTML=[
+    {n:'去骨帶皮雞腿',t:'+34%',w:4},{n:'雞丁（切丁）',t:'+22%',w:3},
+    {n:'麥當勞薯餅',t:'+18%',w:3},{n:'白蝦L號',t:'+15%',w:2},
+  ].map((it,i)=>`
+    <div class="hot-item">
+      <span class="hot-rank ${i<3?'t3':''}">${i+1}</span>
+      <div style="flex:1"><div class="hot-nm">${it.n}</div><div style="font-size:.66rem;color:var(--gray)">連續${it.w}週熱銷</div></div>
+      <span class="hot-trend">↑ ${it.t}</span>
+    </div>`).join('');
+}
+function switchRTab(btn,id){
+  const c=btn.closest('.prod-body');
+  c.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  c.querySelectorAll('.rpanel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');document.getElementById(id).classList.add('active');
+}
+
+/* ══════════════════════════════
+   CART
+══════════════════════════════ */
+function addToCart(pid){
+  if(role==='visitor'){showToast('請先登入','warn');return;}
+  addCartSilent(pid);
+  showToast(`✅ ${PRODUCTS.find(x=>x.id===pid).name} 已加入購物車`,'ok');
+  updateCartUI();
+}
+function addCartSilent(pid){
+  const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
+  const ex=cart.find(c=>c.id===pid);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+}
+function updateCartUI(){
+  const cnt=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cart-count').textContent=cnt;
+  const le=document.getElementById('cart-list');
+  const ee=document.getElementById('cart-empty');
+  const ta=document.getElementById('cart-total-area');
+  if(!cart.length){ee.style.display='';le.innerHTML='';ta.style.display='none';return;}
+  ee.style.display='none';ta.style.display='';
+  le.innerHTML=cart.map(c=>`
+    <div class="ci">
+      <span>${c.e}</span>
+      <span class="ci-name">${c.name}<span style="font-size:.66rem;color:var(--gray);margin-left:.3rem">×${c.qty}</span></span>
+      <div class="ci-ctrl">
+        <button class="qbtn" onclick="chgQty('${c.id}',-1)">−</button>
+        <span style="font-size:.8rem;min-width:16px;text-align:center">${c.qty}</span>
+        <button class="qbtn" onclick="chgQty('${c.id}',1)">+</button>
+      </div>
+    </div>`).join('');
+  const tot=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('cart-sub-val').textContent='$'+tot.toLocaleString();
+  document.getElementById('cart-total-val').textContent='$'+tot.toLocaleString();
+}
+function chgQty(pid,d){const i=cart.findIndex(c=>c.id===pid);if(i<0)return;cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCartUI();}
+function clearCart(){cart=[];updateCartUI();}
+function goToCart(){showPage('order');setTimeout(()=>document.getElementById('cart-panel')?.scrollIntoView({behavior:'smooth'}),300);}
+function confirmOrder(){
+  if(!cart.length){showToast('購物車是空的','warn');return;}
+  const tot=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('order-confirm-items').innerHTML=cart.map(c=>`
+    <div style="display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--gray2);font-size:.83rem">
+      <span>${c.e} ${c.name} × ${c.qty}箱</span>
+      <span style="color:var(--barn);font-weight:600">$${(c.price*c.qty).toLocaleString()}</span>
+    </div>`).join('');
+  document.getElementById('modal-total').textContent='$'+tot.toLocaleString();
+  openModal('modal-confirm-order');
+}
+async function placeOrder(){
+  const note=document.querySelector('#modal-confirm-order textarea')?.value||'';
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  closeModal('modal-confirm-order');
+  showToast('⏳ 訂單送出中…','ok');
+  const orderNo=await saveOrderToDB([...cart],total,note);
+  clearCart();
+  if(orderNo){showToast('🎉 訂單 '+orderNo+' 已送出！','ok');setTimeout(()=>showToast('📲 出貨單已傳至 LINE','ok'),2000);await loadProducts();}
+  else{showToast('⚠ 訂單送出失敗，請重試','err');}
+}
+function reorder(){showToast('🔄 上次訂單已加入購物車','ok');}
+
+/* ══════════════════════════════
+   ADMIN
+══════════════════════════════ */
+function switchATab(t){
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.apanel').forEach(p=>p.classList.remove('active'));
+  const map=['inv','inbound','shipment','listing','reports','crm','ar'];
+  document.querySelectorAll('.atab')[map.indexOf(t)].classList.add('active');
+  document.getElementById('apanel-'+t).classList.add('active');
+}
+function switchShipTab(t){
+  document.querySelectorAll('.ship-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.s-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ship-tab')[t==='pickup'?0:1].classList.add('active');
+  document.getElementById('spanel-'+t).classList.add('active');
+}
+async function confirmShip(btn,c){
+  btn.classList.add('done');btn.textContent='✓ 已確認';
+  await confirmShipToDB(c, []);
+  showToast('✅ '+c+' 出貨確認，庫存已扣除','ok');
+  setTimeout(()=>showToast('📲 出貨單 PDF 已傳送至 '+c,'ok'),1500);
+}
+async function markPaid(btn,c){
+  btn.textContent='✓ 已收款';btn.style.background='#e8f5ee';btn.style.color='var(--green)';btn.disabled=true;
+  await markPaidToDB(c);
+  showToast('✅ '+c+' 已標記收款','ok');
+}
+
+/* ══════════════════════════════
+   LINE BOT
+══════════════════════════════ */
+/* ══ LINE BOT AI PERSONA ══ */
+// 溫暖、幽默、有人情味的 AI 助理回應庫
+const PERSONA_GREETINGS=[
+  '蔡先生早安！☀️ 剛幫您掃了一遍市場，有幾件事要跟您報告～',
+  '老闆好！🐔 今天天氣不錯，生意也要旺旺的！',
+  '蔡先生您好！助理我一直在，有什麼事情儘管說！😊',
+];
+const PERSONA_IDLE=[
+  '我在我在！說吧，什麼事？😄',
+  '剛剛在幫您盯著庫存呢，有什麼要查的？',
+  '您這麼一說，我立刻就去幫您查！🏃',
+  '好的，馬上處理！蔡先生您放心～',
+  '小事一樁！我記下來了。📝',
+];
+const PERSONA_STOCK_LOW=[
+  '老闆，雞腿快見底了！😅 是要我現在聯絡供應商嗎？',
+  '白蝦剩 5 箱，這個速度再不補貨，客人要等很久了唷～',
+  '蔡先生注意！低庫存警示已響，需要我幫您起草訂購單嗎？',
+];
+const PERSONA_CONFIRM=[
+  '收到！已幫您記好了 ✅',
+  '好的好的，這就處理！🐔',
+  '搞定！蔡先生您辛苦了 😊',
+];
+
+function getPersona(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+// 早晨八點自動日報（模擬）
+function triggerMorningReport(){
+  const msgs=document.getElementById('line-msgs');
+  // 第一則：早安問候
+  setTimeout(()=>{
+    addLMsg('bot','☀️ 早安！蔡先生，'+new Date().toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'})+'，助理我把今天的功課做好了，來報告一下！');
+  },600);
+  // 第二則：市場行情
+  setTimeout(()=>{
+    addLMsgCard({
+      title:'📊 今日市場行情',
+      color:'rgba(253,246,227,.95)',
+      border:'rgba(232,184,75,.5)',
+      rows:[
+        {label:'去骨雞腿批發價',val:'$145/kg',color:'var(--barn)'},
+        {label:'白蝦L號報價',val:'$198/kg ↑3%',color:'var(--red)'},
+        {label:'豬腳中段行情',val:'$82/kg 持平',color:'var(--green)'},
+        {label:'美元匯率',val:'32.1 TWD/USD',color:'var(--barn)'},
+      ]
+    });
+  },1800);
+  // 第三則：疾管署疫情
+  setTimeout(()=>{
+    addLMsg('bot','🦠 疾管署 CDC 最新公告：美西加州禽流感 H5N1 仍在觀察期，建議這批紅龍雞腿先確認報關編號 0207.14 有沒有異動。我已幫您標記注意，不用緊張，目前還可以正常進口唷！😊');
+  },3200);
+  // 第四則：庫存提醒
+  setTimeout(()=>{
+    addLMsg('bot','📦 昨日庫存掃描：雞腿剩 8 箱、白蝦只剩 5 箱，這兩個照現在的出貨速度，大概撐不到週五。\n\n要不要讓我幫您起草補貨訂單？說一聲就好！🐔');
+  },4600);
+  // 第五則：AI 建議
+  setTimeout(()=>{
+    addLMsgCard({
+      title:'💡 今日 AI 建議',
+      color:'#e8f5ee',
+      border:'rgba(39,112,63,.3)',
+      rows:[
+        {label:'補貨優先','val':'去骨雞腿 +40箱',color:'var(--barn)'},
+        {label:'關注風險',val:'美西禽流感動態',color:'var(--red)'},
+        {label:'業績預測',val:'本週約 $68,000',color:'var(--green)'},
+        {label:'待收款',val:'松山高中 逾期催收',color:'var(--red)'},
+      ]
+    });
+  },6200);
+  setTimeout(()=>{
+    addLMsg('bot','以上就是今天的早報！有任何問題隨時叫我，我一直在這裡等您 😄🐔\n\nPS. 天氣預報說今天氣溫偏高，提醒倉庫同事注意冷凍設備溫度喔！🌡️');
+  },7800);
+}
+
+function addLMsgCard({title,color,border,rows}){
+  const msgs=document.getElementById('line-msgs');
+  const t=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+  const d=document.createElement('div');d.className='lmsg bot';
+  const rowsHtml=rows.map(r=>`<div style="display:flex;justify-content:space-between;padding:.22rem 0;border-bottom:1px solid rgba(0,0,0,.06)"><span style="color:#555">${r.label}</span><span style="font-weight:700;color:${r.color}">${r.val}</span></div>`).join('');
+  d.innerHTML=`<div class="l-av-sm">🐔</div><div>
+    <div style="background:${color};border:1px solid ${border};border-radius:4px 14px 14px 14px;padding:.75rem .9rem;max-width:240px;font-size:.75rem">
+      <div style="font-weight:700;color:#3d2b1f;margin-bottom:.5rem">${title}</div>
+      ${rowsHtml}
+    </div>
+    <div class="ltime">${t}</div>
+  </div>`;
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+
+function lineAct(a){
+  const responses={
+    voice_in:{
+      u:'🎤 [語音] 說話中…',
+      fn:()=>addLAI(['去骨帶皮雞腿 × 100箱 (98%)','去骨去皮雞腿 × 100箱 (72%)','帶骨棒棒腿 × 100箱 (45%)'])
+    },
+    photo_ocr:{
+      u:'📷 [圖片] 上傳中…',
+      fn:()=>{
+        addLMsg('bot','哇！標籤看起來很清楚，讓我辨識一下～ 📷');
+        setTimeout(()=>{
+          addLMsg('bot','OCR 完成！✅\n\n品名：去骨帶皮雞腿\n數量：40 箱\n效期：2025/12/31\n供應商：紅龍冷凍\n\n幫您入庫了！庫存已更新 📦');
+        },1500);
+      }
+    },
+    query_stock:{
+      u:'查庫存',
+      fn:()=>{
+        addLMsg('bot',getPersona(PERSONA_IDLE));
+        setTimeout(()=>{
+          addLMsgCard({
+            title:'📦 即時庫存狀態',
+            color:'#fff',border:'var(--gray2)',
+            rows:[
+              {label:'🍗 去骨雞腿',val:'8箱 ⚠️',color:'var(--red)'},
+              {label:'🦐 白蝦L號',val:'5箱 🚨',color:'var(--red)'},
+              {label:'🥩 豬腳中段',val:'28箱 ✅',color:'var(--green)'},
+              {label:'🍖 雞丁',val:'42箱 ✅',color:'var(--green)'},
+              {label:'🧇 薯餅',val:'55箱 ✅',color:'var(--green)'},
+            ]
+          });
+          setTimeout(()=>addLMsg('bot',getPersona(PERSONA_STOCK_LOW)),800);
+        },1000);
+      }
+    },
+    query_rev:{
+      u:'今日業績',
+      fn:()=>{
+        addLMsg('bot','好的！讓我算算今天的帳～ 💰');
+        setTimeout(()=>{
+          addLMsgCard({
+            title:`💰 ${new Date().toLocaleDateString('zh-TW')} 業績`,
+            color:'rgba(253,246,227,.95)',border:'rgba(232,184,75,.5)',
+            rows:[
+              {label:'今日銷售',val:'$28,400',color:'var(--barn)'},
+              {label:'出貨單數',val:'3 張',color:'var(--barn)'},
+              {label:'服務客戶',val:'3 家',color:'var(--green)'},
+              {label:'月累計',val:'$268,400',color:'var(--barn)'},
+            ]
+          });
+          setTimeout(()=>addLMsg('bot','本月業績比上個月成長了 8%，蔡先生您辛苦了！繼續加油 💪😊'),900);
+        },1000);
+      }
+    },
+    ext_data:{
+      u:'查市場數據',
+      fn:()=>{
+        addLMsg('bot','馬上去幫您抓最新資料！🌐 等我一下～');
+        setTimeout(()=>{
+          addLMsgCard({
+            title:'🌐 市場行情即時數據',
+            color:'rgba(253,246,227,.95)',border:'rgba(232,184,75,.5)',
+            rows:[
+              {label:'雞腿批發價',val:'$145/kg',color:'var(--barn)'},
+              {label:'疾管署 CDC 警戒',val:'⚠ H5N1注意',color:'var(--red)'},
+              {label:'報關 0207.14',val:'✅ 正常',color:'var(--green)'},
+            ]
+          });
+          setTimeout(()=>addLMsg('bot','蔡先生注意一下，美西禽流感還在觀察期。這批貨報關編號目前沒問題，但我會繼續幫您盯著，有狀況馬上通知您！🐔'),900);
+        },1400);
+      }
+    },
+    report:{
+      u:'月報表',
+      fn:()=>{
+        addLMsg('bot','收到！幫您整理月報 📊');
+        setTimeout(()=>{
+          addLMsgCard({
+            title:'📊 本月財務摘要',
+            color:'#fff',border:'var(--gray2)',
+            rows:[
+              {label:'營業額',val:'$268,400',color:'var(--barn)'},
+              {label:'淨利',val:'$100,800',color:'var(--green)'},
+              {label:'應收帳款',val:'$87,600',color:'var(--red)'},
+              {label:'毛利率',val:'37.5%',color:'var(--green)'},
+            ]
+          });
+          setTimeout(()=>addLMsg('bot','PDF 報表已產生！松山高中那筆應收帳款有點逾期了，要不要讓我幫您擬一封催款訊息？😊'),900);
+        },1200);
+      }
+    },
+    confirm_del:{
+      u:'大洋餐飲已取貨',
+      fn:()=>{
+        addLMsg('bot','好的！幫您記錄取貨確認 ✅');
+        setTimeout(()=>{
+          addLMsgCard({
+            title:'✅ 出貨確認完成',
+            color:'#e8f5ee',border:'rgba(39,112,63,.3)',
+            rows:[
+              {label:'客戶',val:'大洋餐飲',color:'var(--barn)'},
+              {label:'金額',val:'$36,400',color:'var(--barn)'},
+              {label:'庫存',val:'已扣除',color:'var(--green)'},
+              {label:'應收',val:'已計入',color:'var(--green)'},
+            ]
+          });
+          setTimeout(()=>addLMsg('bot',getPersona(PERSONA_CONFIRM)+' 大洋餐飲那邊東西已拿走，PDF 出貨單也產生了！'),600);
+        },1000);
+      }
+    },
+    morning:{
+      u:'📅 早晨自動日報',
+      fn:()=>triggerMorningReport()
+    },
+  };
+  const r=responses[a];if(!r)return;
+  addLMsg('user',r.u);
+  setTimeout(()=>r.fn(),700);
+}
+function addLMsg(sender,text){
+  const el=document.getElementById('line-msgs');
+  const t=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+  const d=document.createElement('div');d.className='lmsg '+sender;
+  if(sender==='bot')d.innerHTML=`<div class="l-av-sm">🐔</div><div><div class="lbubble">${text.replace(/\n/g,'<br>')}</div><div class="ltime">${t}</div></div>`;
+  else d.innerHTML=`<div><div class="lbubble">${text}</div><div class="ltime" style="text-align:right">${t}</div></div>`;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+}
+function addLAI(cands){
+  const el=document.getElementById('line-msgs');
+  const d=document.createElement('div');d.className='lmsg bot';
+  d.innerHTML=`<div class="l-av-sm">🐔</div><div class="ai-cfm"><div class="ai-cfm-t">🤖 AI 辨識完成，您指的是？</div><div class="ai-cfm-opts">${cands.map((c,i)=>`<button class="ai-cfm-opt" onclick="pickLAI(this,'${c.split(' ×')[0]}')">${i+1}. ${c}</button>`).join('')}</div></div>`;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+}
+function pickLAI(btn,name){
+  btn.closest('.ai-cfm-opts').querySelectorAll('.ai-cfm-opt').forEach(b=>b.disabled=true);
+  btn.style.background='#c8e6c9';btn.style.borderColor='#4caf50';
+  setTimeout(()=>addLMsg('bot',`✅ 確認：${name}\n已完成入庫，庫存即時更新！`),500);
+}
+function lineSend(){
+  const inp=document.getElementById('l-input');const tv=inp.value.trim();if(!tv)return;
+  addLMsg('user',tv);inp.value='';
+  setTimeout(()=>{
+    const t=tv;
+    if(t.match(/庫存|幾箱|還有多少|缺貨/))lineAct('query_stock');
+    else if(t.match(/業績|今天|今日|賺多少|收入|營業額/))lineAct('query_rev');
+    else if(t.match(/報表|月報|統計|損益/))lineAct('report');
+    else if(t.match(/市場|行情|價格|禽流感|進口|批發/))lineAct('ext_data');
+    else if(t.match(/早報|早安|今天狀況|早上/))lineAct('morning');
+    else if(t.match(/謝謝|辛苦|感謝/)){addLMsg('bot','蔡先生客氣了！這都是我應該做的 😊 有什麼需要再叫我！');}
+    else if(t.match(/你好|哈囉|嗨|在嗎/)){addLMsg('bot',getPersona(PERSONA_GREETINGS));}
+    else if(t.match(/加油|棒|讚/)){addLMsg('bot','謝謝蔡先生鼓勵！我會繼續認真工作的 🐔💪');}
+    else if(t.match(/催款|收款|逾期/)){addLMsg('bot','收到！松山高中那筆 $17,800 已逾期。要讓我幫您起草一封溫馨提醒訊息嗎？語氣我會調得很好 😊');}
+    else if(t.match(/補貨|進貨|訂購/)){addLMsg('bot','好的！目前建議補進去骨雞腿 40箱、白蝦 25箱。要讓我幫您整理成訂購單嗎？🐔');}
+    else{
+      const fallbacks=[
+        '蔡先生，這個問題讓我想想看… 😅 您可以用下方按鈕，或者再說得詳細一點！',
+        '嗯嗯，我有聽到！不過可以說得更具體一點嗎？例如「查庫存」或「今日業績」😊',
+        '收到！不過我不太確定您想問什麼，再說一次好嗎？🐔',
+      ];
+      addLMsg('bot',fallbacks[Math.floor(Math.random()*fallbacks.length)]);
+    }
+  },700);
+}
+
+/* ══ PHOTO UPLOAD ══ */
+function handlePhotoSelect(input){
+  if(!input.files||!input.files[0])return;
+  const file=input.files[0];
+  if(file.size>5*1024*1024){showToast('圖片超過 5MB，請縮小後再上傳','err');return;}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById('photo-preview').src=e.target.result;
+    document.getElementById('photo-preview').style.display='block';
+    document.getElementById('photo-placeholder').style.display='none';
+    document.getElementById('photo-remove-btn').style.display='block';
+    document.getElementById('photo-drop-zone').style.borderColor='var(--green)';
+    document.getElementById('photo-drop-zone').style.background='#e8f5ee';
+  };
+  reader.readAsDataURL(file);
+}
+function handlePhotoDrop(e){
+  e.preventDefault();
+  const file=e.dataTransfer.files[0];
+  if(!file||!file.type.startsWith('image/')){showToast('請上傳圖片檔案','err');return;}
+  const dt=new DataTransfer();dt.items.add(file);
+  const input=document.getElementById('listing-photo-input');
+  input.files=dt.files;handlePhotoSelect(input);
+}
+function removePhoto(e){
+  e.stopPropagation();
+  document.getElementById('photo-preview').src='';
+  document.getElementById('photo-preview').style.display='none';
+  document.getElementById('photo-placeholder').style.display='flex';
+  document.getElementById('photo-remove-btn').style.display='none';
+  document.getElementById('photo-drop-zone').style.borderColor='var(--gray2)';
+  document.getElementById('photo-drop-zone').style.background='var(--gray3)';
+  document.getElementById('listing-photo-input').value='';
+}
+function calcMargin(){
+  const p=parseFloat(document.getElementById('l-price').value)||0;
+  const c=parseFloat(document.getElementById('l-cost').value)||0;
+  const hint=document.getElementById('margin-hint');
+  if(p>0&&c>0){
+    const margin=((p-c)/p*100).toFixed(1);
+    const gross=p-c;
+    hint.style.display='block';
+    hint.innerHTML=`💡 毛利率 <strong>${margin}%</strong> &nbsp;·&nbsp; 每箱毛利 <strong>$${gross.toLocaleString()}</strong> ${margin<15?'<span style="color:var(--red)">⚠ 偏低</span>':margin>40?'<span style="color:var(--green)">✅ 理想</span>':''}`;
+  }else{hint.style.display='none';}
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='l-status'){
+    document.getElementById('l-schedule-row').style.display=e.target.value==='schedule'?'block':'none';
+  }
+});
+let editingProductId=null;
+function openEditListing(pid){
+  editingProductId=pid;
+  const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
+  document.getElementById('listing-modal-title').textContent='✏️ 編輯商品：'+p.name;
+  document.getElementById('l-name').value=p.name;
+  document.getElementById('l-sup').value=p.sup;
+  document.getElementById('l-price').value=p.price;
+  document.getElementById('l-cost').value=p.cost;
+  document.getElementById('l-kg').value=p.kg;
+  document.getElementById('l-moq').value=1;
+  calcMargin();
+  openModal('modal-addlisting');
+}
+function openNewListing(){
+  editingProductId=null;
+  document.getElementById('listing-modal-title').textContent='＋ 新增上架品項';
+  ['l-name','l-sup','l-origin','l-price','l-cost','l-kg','l-desc','l-recipes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('l-moq').value=1;
+  document.getElementById('margin-hint').style.display='none';
+  removePhoto({stopPropagation:()=>{}});
+  openModal('modal-addlisting');
+}
+function saveDraft(){
+  const name=document.getElementById('l-name').value.trim();
+  if(!name){showToast('請填寫品名','err');return;}
+  closeModal('modal-addlisting');showToast('📝 草稿已儲存：'+name,'ok');
+}
+async function submitListing(){
+  const name   = document.getElementById('l-name').value.trim();
+  if(!name){showToast('請填寫品名','err');return;}
+  const sup    = document.getElementById('l-sup').value.trim();
+  const origin = document.getElementById('l-origin').value.trim();
+  const price  = parseInt(document.getElementById('l-price').value)||0;
+  const cost   = parseInt(document.getElementById('l-cost').value)||0;
+  const kg     = parseFloat(document.getElementById('l-kg').value)||10;
+  const moq    = parseInt(document.getElementById('l-moq').value)||1;
+  const desc   = document.getElementById('l-desc').value.trim();
+  const tag    = document.getElementById('l-tag').value;
+  const status = document.getElementById('l-status').value;
+  const isListed = status === 'live';
+
+  closeModal('modal-addlisting');
+  showToast('⏳ 儲存中…','ok');
+
+  if(editingProductId){
+    /* ── 編輯現有商品 ── */
+    const {error}=await sb.from('products').update({
+      name, supplier:sup, origin, price, cost,
+      kg_per_box:kg, min_order:moq, description:desc,
+      tag, is_listed:isListed, updated_at:new Date()
+    }).eq('id', editingProductId);
+    if(error){showToast('更新失敗：'+error.message,'err');return;}
+    showToast('✅ 商品已更新：'+name,'ok');
+  } else {
+    /* ── 新增商品 ── */
+    // 自動產生新 ID（P007, P008...）
+    const maxId = PRODUCTS.reduce((mx,p)=>{
+      const n=parseInt(p.id.replace('P',''))||0; return n>mx?n:mx;
+    }, 6);
+    const newId = 'P'+ String(maxId+1).padStart('3','0');
+    const {error}=await sb.from('products').insert({
+      id:newId, name, supplier:sup, origin, price, cost,
+      kg_per_box:kg, min_order:moq, description:desc,
+      tag, is_listed:isListed, qty:0, alert_qty:10,
+    });
+    if(error){showToast('新增失敗：'+error.message,'err');return;}
+    showToast(isListed?'✅ 新商品已上架：'+name:'📝 草稿已儲存：'+name,'ok');
+  }
+
+  // 重新從 DB 載入 → 首頁、庫存、上架管理全部同步更新
+  await loadProducts(); // loadProducts 內部已呼叫 renderProducts/renderInvTable/renderListingGrid
+  showToast('🎉 所有頁面已同步更新！','ok');
+}
+
+/* ══ MODAL ══ */
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+/* ══ TOAST ══ */
+let tTimer;
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className=type;t.classList.add('show');
+  clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ══ SCROLL REVEAL ══ */
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ══ BOTTOM TABS ══ */
+function updateBtabs(p){
+  document.querySelectorAll('.btab').forEach(b=>b.classList.remove('active'));
+  const bt=document.getElementById('bt-'+p);
+  if(bt)bt.classList.add('active');
+}
+// Sync bottom tabs when role changes
+function syncBottomTabs(){
+  const isAdmin=role==='admin';
+  const isClient=role==='client';
+  const isVisitor=role==='visitor';
+  const btOrder=document.getElementById('bt-order');
+  const btAdmin=document.getElementById('bt-admin');
+  const btLogin=document.getElementById('bt-login');
+  const btLoginLbl=document.getElementById('bt-login-lbl');
+  if(btOrder)btOrder.style.display=isClient?'':'none';
+  if(btAdmin)btAdmin.style.display=isAdmin?'':'none';
+  if(btLogin){
+    if(isVisitor){btLogin.style.display='';btLoginLbl.textContent='登入';}
+    else{btLogin.style.display='';btLoginLbl.textContent='登出';
+      btLogin.onclick=()=>{logout();updateBtabs('home');};}
+  }
+}
+
+/* ══ INIT ══ */
+async function initApp(){
+  document.body.setAttribute('data-role','visitor');
+  await checkExistingSession(); // 自動恢復已登入狀態
+  renderClients();        // 客戶（本地）
+  renderSalesChart();     // 圖表（本地）
+  renderHotList();        // 熱銷（本地）
+  updateBtabs('home');
+  await loadProducts();   // 商品 → 從 Supabase 讀取
+}
+initApp();
+
+/* ══ DAILY MORNING REPORT SCHEDULER ══ */
+(function scheduleMorningReport(){
+  const now=new Date();
+  const next8am=new Date(now);
+  next8am.setHours(8,0,0,0);
+  if(now.getHours()>=8) next8am.setDate(next8am.getDate()+1);
+  const msUntil=next8am-now;
+  setTimeout(()=>{
+    // 只在 LINE 機器人頁面觸發或推送提示
+    if(document.getElementById('page-line').classList.contains('active')){
+      triggerMorningReport();
+    } else {
+      showToast('☀️ 早晨日報已就緒！點 LINE 機器人查看','ok');
+      document.getElementById('bt-line-dot')?.classList.add('show');
+    }
+    setInterval(()=>{
+      if(document.getElementById('page-line').classList.contains('active')){
+        triggerMorningReport();
+      } else {
+        showToast('☀️ 早晨日報已就緒！點 LINE 機器人查看','ok');
+      }
+    }, 24*60*60*1000);
+  }, msUntil);
+})();
+</script>
+</body>
+</html>
